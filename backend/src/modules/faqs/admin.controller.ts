@@ -1,4 +1,5 @@
 import { randomUUID } from 'crypto';
+import { patchOf } from '@ensotek/shared-backend/modules/_shared/patch-schema';
 import type { RouteHandler } from 'fastify';
 import { and, asc, eq } from 'drizzle-orm';
 import { z } from 'zod';
@@ -14,10 +15,10 @@ const createSchema = z.object({
   slug,
   is_active: boolLike.optional().default(true),
   display_order: z.coerce.number().int().min(0).optional().default(0),
-  category_id: z.string().uuid().nullable().optional(),
-  sub_category_id: z.string().uuid().nullable().optional(),
+  category_id: z.string().guid().nullable().optional(),
+  sub_category_id: z.string().guid().nullable().optional(),
 });
-const updateSchema = createSchema.partial().extend({ locale: z.string().min(2).max(10).default('tr') });
+const updateSchema = patchOf(createSchema).extend({ locale: z.string().min(2).max(10).default('tr') });
 const to01 = (value: unknown) => value === true || value === 1 || value === '1' || value === 'true' ? 1 : 0;
 
 async function getById(id: string, locale: string) {
