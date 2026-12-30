@@ -385,6 +385,8 @@
       "selection": "Suitable tower type and equipment selection",
       "followup": "Fast follow-up from the technical team"
     },
+    "technicalTitle": "Tower details",
+    "technicalHint": "Fill in the values you know and leave the rest empty.",
     "field": {
       "name": "Full Name *",
       "company": "Company Name",
@@ -393,6 +395,13 @@
       "country": "Country / City",
       "subject": "Subject",
       "message": "Project details *",
+      "tower_process": "Process",
+      "tower_city": "Installation city",
+      "water_flow": "Water flow (m³/h)",
+      "capacity": "Cooling capacity (kcal/h or kW)",
+      "inlet_temp": "Inlet water temperature (°C)",
+      "outlet_temp": "Outlet water temperature (°C)",
+      "wet_bulb_temp": "Wet bulb temperature (°C)",
       "terms": "I agree to be contacted about my quote request.",
       "marketing": "I would like to receive product and service updates."
     },

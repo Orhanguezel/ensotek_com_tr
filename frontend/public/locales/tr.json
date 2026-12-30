@@ -385,6 +385,8 @@
       "selection": "Uygun kule tipi ve ekipman seçimi",
       "followup": "Teknik ekipten hızlı geri dönüş"
     },
+    "technicalTitle": "Kule bilgileri",
+    "technicalHint": "Bildiğiniz değerleri yazın, bilmediklerinizi boş bırakın.",
     "field": {
       "name": "Ad Soyad *",
       "company": "Firma Adı",
@@ -393,6 +395,13 @@
       "country": "Ülke / Şehir",
       "subject": "Konu",
       "message": "Proje detayları *",
+      "tower_process": "Kullanılacağı proses",
+      "tower_city": "Kurulacağı şehir",
+      "water_flow": "Su debisi (m³/h)",
+      "capacity": "Soğutma kapasitesi (kcal/h veya kW)",
+      "inlet_temp": "Giriş suyu sıcaklığı (°C)",
+      "outlet_temp": "Çıkış suyu sıcaklığı (°C)",
+      "wet_bulb_temp": "Yaş termometre sıcaklığı (°C)",
       "terms": "Teklif talebim için iletişime geçilmesini kabul ediyorum.",
       "marketing": "Ürün ve hizmet bilgilendirmeleri almak istiyorum."
     },
