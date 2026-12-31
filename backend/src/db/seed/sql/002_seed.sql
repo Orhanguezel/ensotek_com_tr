@@ -212,15 +212,15 @@ ON DUPLICATE KEY UPDATE
 INSERT INTO `site_settings` (`id`, `key`, `locale`, `value`, `created_at`, `updated_at`) VALUES
 
   -- Hero Stats
-  (UUID(), 'hero_stats', 'tr', '{"years":"40+","towers":"3000+","countries":"40+"}', CURRENT_TIMESTAMP(3), CURRENT_TIMESTAMP(3)),
-  (UUID(), 'hero_stats', 'en', '{"years":"40+","towers":"3000+","countries":"40+"}', CURRENT_TIMESTAMP(3), CURRENT_TIMESTAMP(3)),
-  (UUID(), 'hero_stats', 'de', '{"years":"40+","towers":"3000+","countries":"40+"}', CURRENT_TIMESTAMP(3), CURRENT_TIMESTAMP(3)),
+  (UUID(), 'hero_stats', 'tr', '{"years":"40+","towers":"5000+","countries":"40+"}', CURRENT_TIMESTAMP(3), CURRENT_TIMESTAMP(3)),
+  (UUID(), 'hero_stats', 'en', '{"years":"40+","towers":"5000+","countries":"40+"}', CURRENT_TIMESTAMP(3), CURRENT_TIMESTAMP(3)),
+  (UUID(), 'hero_stats', 'de', '{"years":"40+","towers":"5000+","countries":"40+"}', CURRENT_TIMESTAMP(3), CURRENT_TIMESTAMP(3)),
 
   -- About Content
   (UUID(), 'about_content', 'tr', JSON_OBJECT(
     'label',       'Hakkımızda',
     'title',       '40 Yıllık Endüstriyel Deneyim',
-    'description', 'Ensotek, 1986 yılından bu yana ISO 9001 belgeli üretici olarak 3.000''den fazla soğutma kulesi kurulumu tamamlamış, İstanbul ve Ankara fabrikalarıyla Türkiye''nin en büyük soğutma kulesi üretim tesisini işletmektedir.',
+    'description', 'Ensotek, 1986 yılından bu yana ISO 9001 belgeli üretici olarak 5.000''den fazla soğutma kulesi kurulumu tamamlamış, İstanbul ve Ankara fabrikalarıyla Türkiye''nin en büyük soğutma kulesi üretim tesisini işletmektedir.',
     'feature1',    'ISO 9001:2015 kalite yönetim sistemi sertifikasyonu',
     'feature2',    'İstanbul ofisi ve Ankara fabrikasıyla tam entegre üretim kapasitesi',
     'feature3',    '40''tan fazla ülkede proje deneyimi ve teknik destek',
@@ -231,7 +231,7 @@ INSERT INTO `site_settings` (`id`, `key`, `locale`, `value`, `created_at`, `upda
   (UUID(), 'about_content', 'en', JSON_OBJECT(
     'label',       'About Us',
     'title',       '40 Years of Industrial Excellence',
-    'description', 'Ensotek has been ISO 9001 certified since 1986 and has completed over 3,000 cooling tower installations. Operating Turkey''s largest cooling tower production facility with offices in Istanbul and a factory in Ankara.',
+    'description', 'Ensotek has been ISO 9001 certified since 1986 and has completed over 5,000 cooling tower installations. Operating Turkey''s largest cooling tower production facility with offices in Istanbul and a factory in Ankara.',
     'feature1',    'ISO 9001:2015 quality management system certification',
     'feature2',    'Fully integrated production capacity with Istanbul office and Ankara factory',
     'feature3',    'Project experience and technical support in 40+ countries',
@@ -242,7 +242,7 @@ INSERT INTO `site_settings` (`id`, `key`, `locale`, `value`, `created_at`, `upda
   (UUID(), 'about_content', 'de', JSON_OBJECT(
     'label',       'Über uns',
     'title',       '40 Jahre industrielle Exzellenz',
-    'description', 'Ensotek ist seit 1986 ISO 9001-zertifiziert und hat über 3.000 Kühltürme installiert. Mit Büro in Istanbul und Fabrik in Ankara betreibt Ensotek die größte Kühlturmproduktionsanlage der Türkei.',
+    'description', 'Ensotek ist seit 1986 ISO 9001-zertifiziert und hat über 5.000 Kühltürme installiert. Mit Büro in Istanbul und Fabrik in Ankara betreibt Ensotek die größte Kühlturmproduktionsanlage der Türkei.',
     'feature1',    'ISO 9001:2015 Qualitätsmanagementsystem-Zertifizierung',
     'feature2',    'Vollintegrierte Produktionskapazität mit Istanbul-Büro und Ankara-Fabrik',
     'feature3',    'Projekterfahrung und technischer Support in 40+ Ländern',
@@ -254,7 +254,7 @@ INSERT INTO `site_settings` (`id`, `key`, `locale`, `value`, `created_at`, `upda
   -- Global Reach Stats
   (UUID(), 'global_reach_stats', 'tr', JSON_OBJECT(
     'countries_count', '40+',
-    'projects_value',  '3000+',
+    'projects_value',  '5000+',
     'projects_label',  'Tamamlanan Proje',
     'experience_value','40+',
     'experience_label','Yıl Deneyim',
@@ -263,7 +263,7 @@ INSERT INTO `site_settings` (`id`, `key`, `locale`, `value`, `created_at`, `upda
   ), CURRENT_TIMESTAMP(3), CURRENT_TIMESTAMP(3)),
   (UUID(), 'global_reach_stats', 'en', JSON_OBJECT(
     'countries_count', '40+',
-    'projects_value',  '3000+',
+    'projects_value',  '5000+',
     'projects_label',  'Completed Projects',
     'experience_value','40+',
     'experience_label','Years Experience',
@@ -272,7 +272,7 @@ INSERT INTO `site_settings` (`id`, `key`, `locale`, `value`, `created_at`, `upda
   ), CURRENT_TIMESTAMP(3), CURRENT_TIMESTAMP(3)),
   (UUID(), 'global_reach_stats', 'de', JSON_OBJECT(
     'countries_count', '40+',
-    'projects_value',  '3000+',
+    'projects_value',  '5000+',
     'projects_label',  'Abgeschlossene Projekte',
     'experience_value','40+',
     'experience_label','Jahre Erfahrung',

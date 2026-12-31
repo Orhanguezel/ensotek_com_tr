@@ -63,7 +63,7 @@
     "about": {
       "label": "About Us",
       "title": "40 Years of Industrial Excellence",
-      "description": "Ensotek has been ISO 9001 certified since 1986 and has completed over 3,000 cooling tower installations. Operating Turkey's largest cooling tower production facility with offices in Istanbul and a factory in Ankara.",
+      "description": "Ensotek has been ISO 9001 certified since 1986 and has completed over 5,000 cooling tower installations. Operating Turkey's largest cooling tower production facility with offices in Istanbul and a factory in Ankara.",
       "feature1": "ISO 9001:2015 quality management system certification",
       "feature2": "Fully integrated production capacity with Istanbul office and Ankara factory",
       "feature3": "Project experience and technical support in 40+ countries",
@@ -257,7 +257,7 @@
       "countriesServed": "Countries Served",
       "stat": {
         "projects": {
-          "value": "3000+",
+          "value": "5000+",
           "label": "Completed Projects"
         },
         "experience": {

@@ -49,7 +49,7 @@ VALUES
   ),
   'about', JSON_OBJECT(
     'title', 'Hakkımızda — 40 Yıllık Endüstriyel Deneyim | Ensotek',
-    'description', 'Ensotek, 1986''dan bu yana ISO 9001 sertifikalı üretici olarak 3.000''den fazla soğutma kulesi kurulumu tamamladı. Türkiye''nin en büyük soğutma kulesi üretim tesisi.',
+    'description', 'Ensotek, 1986''dan bu yana ISO 9001 sertifikalı üretici olarak 5.000''den fazla soğutma kulesi kurulumu tamamladı. Türkiye''nin en büyük soğutma kulesi üretim tesisi.',
     'og_image', 'https://res.cloudinary.com/dbozv7wqd/image/upload/v1752786288/uploads/metahub/about-images/closed-circuit-water-cooling-towers1-1752786287184-840184158.webp',
     'no_index', false
   ),
@@ -156,7 +156,7 @@ VALUES
   ),
   'about', JSON_OBJECT(
     'title', 'About Us — 40+ Years of Industrial Excellence | Ensotek',
-    'description', 'Ensotek has been ISO 9001 certified since 1986 with over 3,000 cooling tower installations. Turkey''s largest cooling tower production facility.',
+    'description', 'Ensotek has been ISO 9001 certified since 1986 with over 5,000 cooling tower installations. Turkey''s largest cooling tower production facility.',
     'og_image', '',
     'no_index', false
   ),

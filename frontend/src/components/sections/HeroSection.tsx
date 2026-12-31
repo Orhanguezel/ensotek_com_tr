@@ -17,7 +17,7 @@ export function HeroSection({ heroStats, showcase }: Props) {
 
   const STATS = [
     { key: 'years',     value: heroStats?.years     ?? '40+' },
-    { key: 'towers',    value: heroStats?.towers    ?? '3000+' },
+    { key: 'towers',    value: heroStats?.towers    ?? '5000+' },
     { key: 'countries', value: heroStats?.countries ?? '40+' },
   ];
 

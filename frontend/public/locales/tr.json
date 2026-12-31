@@ -63,7 +63,7 @@
     "about": {
       "label": "Hakkımızda",
       "title": "40 Yıllık Endüstriyel Deneyim",
-      "description": "Ensotek, 1986 yılından bu yana ISO 9001 belgeli üretici olarak 3.000'den fazla soğutma kulesi kurulumu tamamlamış, Türkiye'nin en büyük soğutma kulesi üretim tesisini işletmektedir.",
+      "description": "Ensotek, 1986 yılından bu yana ISO 9001 belgeli üretici olarak 5.000'den fazla soğutma kulesi kurulumu tamamlamış, Türkiye'nin en büyük soğutma kulesi üretim tesisini işletmektedir.",
       "feature1": "ISO 9001:2015 kalite yönetim sistemi sertifikasyonu",
       "feature2": "İstanbul ofisi ve Ankara fabrikasıyla tam entegre üretim kapasitesi",
       "feature3": "40+ ülkede proje deneyimi ve teknik destek",
@@ -257,7 +257,7 @@
       "countriesServed": "Ülkede Proje",
       "stat": {
         "projects": {
-          "value": "3000+",
+          "value": "5000+",
           "label": "Tamamlanan Proje"
         },
         "experience": {
