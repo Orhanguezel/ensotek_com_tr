@@ -1,3 +1,4 @@
+import { registerRateLimit, TRUST_PROXY } from '@ensotek/shared-backend/plugins/rateLimit';
 import { registerTanitioContent } from '@ensotek/shared-backend/integrations/tanitio';
 import { pool as contentPool } from './db/client';
 // src/app.ts
@@ -29,6 +30,7 @@ export async function createApp() {
 
   const app = buildFastify({
     logger: env.NODE_ENV !== 'production',
+    trustProxy: TRUST_PROXY,
   }) as FastifyInstance;
 
   // Note: zod validator/serializer kaldırıldı — shared-backend tüm route'larda
@@ -52,6 +54,8 @@ export async function createApp() {
     ],
     exposedHeaders: ['x-total-count', 'content-range', 'range'],
   });
+
+  await registerRateLimit(app);
 
   await app.register(fastifySwagger, {
     openapi: {
