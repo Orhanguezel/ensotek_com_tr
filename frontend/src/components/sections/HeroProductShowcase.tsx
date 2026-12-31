@@ -113,6 +113,7 @@ export function HeroProductShowcase({
               className={large ? styles.tileLarge : styles.tile}
               title={title}
             >
+              <span className={styles.tileMedia}>
               <Image
                 src={src}
                 alt={stripHtmlToText(p.alt) || title}
@@ -127,9 +128,9 @@ export function HeroProductShowcase({
                 }
                 className={styles.tileImage}
               />
-              <span className={styles.tileShade} aria-hidden="true" />
               <span className={styles.tileIndex} aria-hidden="true">
                 {String(index + 1).padStart(2, '0')}
+              </span>
               </span>
               <span className={styles.tileBody}>
                 {cat ? <span className={styles.tileCategory}>{cat}</span> : null}

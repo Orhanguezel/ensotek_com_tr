@@ -226,12 +226,6 @@ export interface GlobalReachStats {
   capacity_label?: string;
 }
 
-export interface FeaturedTestimonial {
-  quote?: string;
-  author?: string;
-  company?: string;
-}
-
 export interface Review {
   id: string;
   target_type: string;

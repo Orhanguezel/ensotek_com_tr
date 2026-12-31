@@ -1,4 +1,5 @@
 import { routing } from '@/i18n/routing';
+import { withoutBrandSuffix } from '@ensotek/core/seo-title';
 import { SITE_URL, API_BASE_URL } from './utils';
 import { cache } from 'react';
 import { notFound, permanentRedirect } from 'next/navigation';
@@ -9,6 +10,12 @@ export function publicUrl(locale: string, path: string): string {
   const mapping = (routing.pathnames as Record<string, string | Record<string, string>>)[key];
   const localized = typeof mapping === 'string' ? mapping : mapping?.[locale] ?? key;
   return `${SITE_URL}/${locale}${localized === '/' ? '' : localized}${rest.length ? '/' + rest.join('/') : ''}`;
+}
+const BRAND = 'Ensotek';
+/** Düzen şablonu sona markayı ekler; adında marka zaten geçen başlık şablonsuz basılır, ek iki kez yazılmaz. */
+export function pageTitle(title: string): string | { absolute: string } {
+  const clean = withoutBrandSuffix(title, [BRAND]);
+  return clean.toLocaleLowerCase('en').includes(BRAND.toLowerCase()) ? { absolute: clean } : clean;
 }
 export type PublicRecord = { id: string; slug: string; updated_at?: string; locale?: string; };
 export type PublicSection = 'products' | 'gallery' | 'blog';

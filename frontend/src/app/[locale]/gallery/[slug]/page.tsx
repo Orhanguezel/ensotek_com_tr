@@ -1,4 +1,4 @@
-import { publicUrl, recordLanguages, redirectToLocalizedSlugOrNotFound } from '@/lib/public-seo';
+import { pageTitle, publicUrl, recordLanguages, redirectToLocalizedSlugOrNotFound } from '@/lib/public-seo';
 import type { Metadata } from 'next';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { hasLocale } from '@/i18n/locales';
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const gallery = await fetchGallery(slug, locale);
   if (!gallery) return {};
   return {
-    title: gallery.meta_title ?? gallery.title,
+    title: pageTitle(gallery.meta_title ?? gallery.title),
     description: gallery.meta_description ?? gallery.description ?? gallery.summary ?? undefined,
     alternates: {
       canonical: publicUrl(locale, `/gallery/${slug}`),

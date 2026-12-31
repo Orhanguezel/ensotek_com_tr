@@ -10,12 +10,13 @@ import { Reveal } from '@/components/motion/Reveal';
 import { ArrowRight } from 'lucide-react';
 import type { BlogPost } from '@/lib/api';
 import { FALLBACK_BLOG_POSTS } from '@/data/blog-posts';
+import { pageTitle } from '@/lib/public-seo';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'seo.blog' });
   return {
-    title: t('title'),
+    title: pageTitle(t('title')),
     description: t('description'),
     alternates: {
       canonical: `${SITE_URL}/${locale}/blog`,

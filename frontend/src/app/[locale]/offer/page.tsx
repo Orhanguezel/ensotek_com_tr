@@ -1,4 +1,4 @@
-import { publicUrl } from '@/lib/public-seo';
+import { pageTitle, publicUrl } from '@/lib/public-seo';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = await getTranslations({ locale, namespace: 'seo.offer' });
 
   return {
-    title: t('title'),
+    title: pageTitle(t('title')),
     description: t('description'),
     alternates: {
       canonical: publicUrl(locale, `/offer`),

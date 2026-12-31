@@ -40,7 +40,7 @@ export function AboutSection({ aboutContent }: Props) {
                 <div className="absolute inset-4 border border-(--color-border) opacity-40" />
               </div>
               {/* ISO badge */}
-              <div className="absolute -bottom-6 -right-6 border border-(--cyan) bg-(--deep) px-4 py-3 text-center min-w-24">
+              <div className="absolute -bottom-6 right-0 border sm:-right-6 border-(--cyan) bg-(--deep) px-4 py-3 text-center min-w-24">
                 <div className="text-xs text-(--cyan) font-bold tracking-wider font-[family-name:var(--font-display)]">ISO 9001</div>
                 <div className="text-xs text-(--silver) mt-0.5">{t('isoCert')}</div>
               </div>

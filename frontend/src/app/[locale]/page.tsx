@@ -6,7 +6,7 @@ import { hasLocale } from '@/i18n/locales';
 import { fetchActiveLocales } from '@/i18n/server';
 import { notFound } from 'next/navigation';
 import { API_BASE_URL, SITE_URL } from '@/lib/utils';
-import type { Product, ContactInfo, HeroStats, AboutContent, GlobalReachStats, FeaturedTestimonial, FaqItem, Review } from '@/lib/api';
+import type { Product, ContactInfo, HeroStats, AboutContent, GlobalReachStats, FaqItem, Review } from '@/lib/api';
 
 import { HeroSection } from '@/components/sections/HeroSection';
 import { pickShowcaseProducts, collectCategoryNames, localizedPath as showcasePath } from '@/components/sections/HeroProductShowcase';
@@ -24,6 +24,7 @@ import { CtaSection } from '@/components/sections/CtaSection';
 import { ContactSection } from '@/components/sections/ContactSection';
 import { FaqSection } from '@/components/sections/FaqSection';
 import { HomeScrollManager } from '@/components/sections/HomeScrollManager';
+import { pageTitle } from '@/lib/public-seo';
 
 export async function generateStaticParams() {
   const locales = await fetchActiveLocales();
@@ -39,7 +40,7 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: 'seo.home' });
 
   return {
-    title: t('title'),
+    title: pageTitle(t('title')),
     description: t('description'),
     alternates: {
       canonical: `${SITE_URL}/${locale}`,
@@ -105,7 +106,6 @@ async function fetchSparePartCount(locale: string): Promise<number> {
 }
 const fetchAboutContent = (locale: string) => fetchSetting<AboutContent>('about_content', locale, {});
 const fetchGlobalReachStats = (locale: string) => fetchSetting<GlobalReachStats>('global_reach_stats', locale, {});
-const fetchTestimonial = (locale: string) => fetchSetting<FeaturedTestimonial>('testimonial_featured', locale, {});
 const fetchFaqItems = (locale: string) => fetchSetting<FaqItem[]>('faq_items', locale, []);
 
 async function fetchTestimonials(locale: string): Promise<Review[]> {
@@ -157,7 +157,7 @@ export default async function HomePage({
   if (!hasLocale(locale)) notFound();
   setRequestLocale(locale);
 
-  const [products, sparePartCount, tHero, tProducts, contactInfo, heroStats, aboutContent, globalReachStats, testimonial, testimonials, faqItems, tFaq] = await Promise.all([
+  const [products, sparePartCount, tHero, tProducts, contactInfo, heroStats, aboutContent, globalReachStats, testimonials, faqItems, tFaq] = await Promise.all([
     fetchFeaturedProducts(locale),
     fetchSparePartCount(locale),
     getTranslations({ locale, namespace: 'home.hero' }),
@@ -166,7 +166,6 @@ export default async function HomePage({
     fetchHeroStats(locale),
     fetchAboutContent(locale),
     fetchGlobalReachStats(locale),
-    fetchTestimonial(locale),
     fetchTestimonials(locale),
     fetchFaqItems(locale),
     getTranslations({ locale, namespace: 'home.faq' }),
@@ -217,7 +216,7 @@ export default async function HomePage({
       <IndustriesSection />
       <AdvantagesSection />
       <GlobalReachSection globalReachStats={globalReachStats} />
-      <TestimonialSection testimonial={testimonial} testimonials={testimonials} />
+      <TestimonialSection testimonials={testimonials} />
       <CtaSection phone={contactInfo.phone} />
       <ContactSection contactInfo={contactInfo} />
       <FaqSection faqItems={faqItems} />

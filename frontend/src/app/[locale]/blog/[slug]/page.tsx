@@ -1,4 +1,4 @@
-import { recordLanguages, redirectToLocalizedSlugOrNotFound } from '@/lib/public-seo';
+import { pageTitle, recordLanguages, redirectToLocalizedSlugOrNotFound } from '@/lib/public-seo';
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import { getTranslations } from 'next-intl/server';
@@ -81,7 +81,7 @@ export async function generateMetadata({
   const post = await fetchBlogPost(slug, locale);
   if (!post || (post as { localeMismatch?: boolean }).localeMismatch) return {};
   return {
-    title: post.meta_title ?? post.title,
+    title: pageTitle(post.meta_title ?? post.title),
     description: post.meta_description ?? post.summary ?? undefined,
     alternates: {
       canonical: `${SITE_URL}/${locale}/blog/${slug}`,

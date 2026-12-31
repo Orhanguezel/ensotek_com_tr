@@ -3,7 +3,7 @@ import { NewsletterForm } from '@/components/sections/NewsletterForm';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { useLocale } from 'next-intl';
-import Image from 'next/image';
+import { SiteLogo } from './SiteLogo';
 import type { ContactInfo } from '@/lib/api';
 
 import type { SocialLink } from '@/lib/social-links';
@@ -30,15 +30,8 @@ export function Footer({ contactInfo, socialLinks = [] }: Props) {
           {/* Brand column */}
           <div>
             <div className="mb-4">
-              <Link href="/" locale={locale} className="flex w-[210px] items-center lg:w-[250px]">
-                <Image
-                  src="/ensotek_icon_512.png"
-                  alt="Ensotek"
-                  width={381}
-                  height={119}
-                  className="h-auto w-full object-contain object-left"
-                  sizes="(min-width: 1024px) 250px, 210px"
-                />
+              <Link href="/" locale={locale} className="flex w-[180px] items-center">
+                <SiteLogo sizes="180px" />
               </Link>
             </div>
             <p className="text-sm text-(--color-text-secondary) leading-relaxed max-w-xs">

@@ -280,23 +280,6 @@ INSERT INTO `site_settings` (`id`, `key`, `locale`, `value`, `created_at`, `upda
     'capacity_label',  'MW Kühlkapazität'
   ), CURRENT_TIMESTAMP(3), CURRENT_TIMESTAMP(3)),
 
-  -- Testimonials
-  (UUID(), 'testimonial_featured', 'tr', JSON_OBJECT(
-    'quote',   'Ensotek''in soğutma kulesi sistemleri, tesisimizde beklentilerimizin çok ötesinde performans gösterdi. Teknik ekibin kurulum ve bakım desteği mükemmeldi. 40 yıllık deneyimleri gerçekten hissediliyor.',
-    'author',  'Ahmet Yılmaz',
-    'company', 'Teknik Direktör, Enerji A.Ş.'
-  ), CURRENT_TIMESTAMP(3), CURRENT_TIMESTAMP(3)),
-  (UUID(), 'testimonial_featured', 'en', JSON_OBJECT(
-    'quote',   'Ensotek''s cooling tower systems performed far beyond expectations at our facility. The technical team''s installation and maintenance support was excellent. Their 40 years of experience truly shows.',
-    'author',  'Ahmet Yilmaz',
-    'company', 'Technical Director, Energy Corp.'
-  ), CURRENT_TIMESTAMP(3), CURRENT_TIMESTAMP(3)),
-  (UUID(), 'testimonial_featured', 'de', JSON_OBJECT(
-    'quote',   'Die Kühltürme von Ensotek haben in unserer Anlage weit über Erwartungen performt. Die technische Unterstützung beim Einbau und bei der Wartung war hervorragend.',
-    'author',  'Ahmet Yilmaz',
-    'company', 'Technischer Direktor, Energy AG'
-  ), CURRENT_TIMESTAMP(3), CURRENT_TIMESTAMP(3)),
-
   -- FAQ Items
   (UUID(), 'faq_items', 'tr', JSON_ARRAY(
     JSON_OBJECT('question','Legionella riski nasıl yönetilir?','answer','Soğutma kulelerinde Legionella riski; biyosit dozajlaması, düzenli bakım ve su analiziyle minimize edilir. Ensotek, TSE ve REHVA standartlarına uygun bakım programları sunar.'),

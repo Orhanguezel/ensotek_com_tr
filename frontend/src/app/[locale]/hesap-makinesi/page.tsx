@@ -1,4 +1,4 @@
-import { publicUrl } from '@/lib/public-seo';
+import { pageTitle, publicUrl } from '@/lib/public-seo';
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import { hasLocale } from '@/i18n/locales';
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const isEn = locale === 'en';
   return {
-    title: isEn ? 'Cooling Tower Capacity Calculator | Ensotek' : 'Soğutma Kulesi Kapasite Hesaplama | Ensotek',
+    title: pageTitle(isEn ? 'Cooling Tower Capacity Calculator | Ensotek' : 'Soğutma Kulesi Kapasite Hesaplama | Ensotek'),
     description: isEn
       ? 'Estimate cooling tower heat rejection capacity from flow rate, inlet temperature, outlet temperature and wet bulb temperature.'
       : 'Debi, giriş sıcaklığı, çıkış sıcaklığı ve yaş termometre değerleriyle soğutma kulesi kapasitesini yaklaşık olarak hesaplayın.',

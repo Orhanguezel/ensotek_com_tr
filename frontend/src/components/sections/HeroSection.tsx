@@ -65,9 +65,9 @@ export function HeroSection({ heroStats, showcase }: Props) {
             {STATS.map((stat, i) => (
               <div
                 key={stat.key}
-                className={`px-6 py-4 text-center ${i < STATS.length - 1 ? 'border-r border-(--color-border)' : ''}`}
+                className={`px-2 py-4 text-center sm:px-6 ${i < STATS.length - 1 ? 'border-r border-(--color-border)' : ''}`}
               >
-                <div className="text-3xl font-bold text-(--cyan) font-[family-name:var(--font-display)] mb-1">
+                <div className="text-2xl sm:text-3xl font-bold text-(--cyan) font-[family-name:var(--font-display)] mb-1">
                   {stat.value}
                 </div>
                 <div className="text-xs text-(--silver) tracking-wider uppercase">

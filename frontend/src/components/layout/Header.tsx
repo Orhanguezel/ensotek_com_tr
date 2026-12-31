@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { ThemeModeSwitcher } from './ThemeModeSwitcher';
 import { Menu, X } from 'lucide-react';
-import Image from 'next/image';
+import { SiteLogo } from './SiteLogo';
 import { CatalogModal } from './CatalogModal';
 
 type NavLink = {
@@ -63,27 +63,19 @@ export function Header() {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }
             }}
-            className="flex h-full w-[150px] shrink-0 items-center sm:w-[180px] lg:w-[250px]"
+            className="flex h-full w-[130px] shrink-0 items-center sm:w-[150px]"
           >
-            <Image
-              src="/ensotek_icon_512.png"
-              alt="Ensotek"
-              width={381}
-              height={119}
-              className="h-auto w-full object-contain object-left"
-              sizes="(min-width: 1024px) 250px, 210px"
-              priority
-            />
+            <SiteLogo sizes="150px" priority />
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden flex-1 items-center justify-center gap-6 px-6 xl:gap-8 lg:flex">
+          <nav className="hidden flex-1 items-center justify-center gap-6 px-6 xl:flex">
             {desktopNavLinks.map((link) => (
               <Link
                 key={link.key}
                 href={link.href}
                 locale={locale}
-                className="text-xs tracking-wider text-(--mist) hover:text-(--cyan) transition-colors uppercase font-medium"
+                className="whitespace-nowrap text-xs tracking-wider text-(--mist) hover:text-(--cyan) transition-colors uppercase font-medium"
               >
                 {t(link.key)}
               </Link>
@@ -92,26 +84,26 @@ export function Header() {
 
           {/* Right side */}
           <div className="flex shrink-0 items-center">
-            <div className="hidden items-center gap-4 lg:flex lg:gap-5">
+            <div className="hidden items-center gap-3 xl:flex">
               <ThemeModeSwitcher className="inline-flex" />
               <LanguageSwitcher className="flex" />
               <Link
                 href="/offer"
                 locale={locale}
-                className="btn-fill text-xs py-2.5 px-5"
+                className="btn-fill btn-compact"
               >
                 {t('contactCta')}
               </Link>
               <button
                 type="button"
                 onClick={() => setCatalogOpen(true)}
-                className="btn-ghost text-xs py-2.5 px-5"
+                className="btn-ghost btn-compact"
               >
                 {t('catalogCta')}
               </button>
             </div>
             <button
-              className="lg:hidden p-2 text-(--mist) hover:text-(--cyan) transition-colors"
+              className="xl:hidden p-2 text-(--mist) hover:text-(--cyan) transition-colors"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label="Menu"
             >
@@ -123,7 +115,7 @@ export function Header() {
 
       {/* Mobile Menu */}
       {mobileOpen && (
-        <div className="lg:hidden bg-(--deep) border-t border-(--color-border)">
+        <div className="xl:hidden bg-(--deep) border-t border-(--color-border)">
           <nav className="px-6 py-6 flex flex-col gap-4">
             {NAV_LINKS.map((link) => (
               <Link
@@ -141,12 +133,12 @@ export function Header() {
                 <ThemeModeSwitcher />
                 <LanguageSwitcher />
               </div>
-              <Link href="/offer" locale={locale} className="btn-fill text-xs py-2 px-4" onClick={() => setMobileOpen(false)}>
+              <Link href="/offer" locale={locale} className="btn-fill btn-compact" onClick={() => setMobileOpen(false)}>
                 {t('contactCta')}
               </Link>
               <button
                 type="button"
-                className="btn-ghost text-xs py-2 px-4"
+                className="btn-ghost btn-compact"
                 onClick={() => {
                   setMobileOpen(false);
                   setCatalogOpen(true);

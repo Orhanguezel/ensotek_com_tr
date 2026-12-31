@@ -7,6 +7,7 @@ import { API_BASE_URL, SITE_URL } from '@/lib/utils';
 import { getTranslations } from 'next-intl/server';
 import { ContactSection } from '@/components/sections/ContactSection';
 import type { ContactInfo } from '@/lib/api';
+import { pageTitle } from '@/lib/public-seo';
 
 function localizedContactPath(locale: string): string {
   return locale === 'en' ? '/contact' : '/iletisim';
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'seo.contact' });
   return {
-    title: t('title'),
+    title: pageTitle(t('title')),
     description: t('description'),
     alternates: {
       canonical: `${SITE_URL}/${locale}${localizedContactPath(locale)}`,

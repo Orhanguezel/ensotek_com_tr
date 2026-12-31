@@ -93,6 +93,11 @@ html[data-theme-mode='light'] .header-shell-scrolled {
   border-bottom-color: rgba(0, 188, 212, 0.2);
 }
 
+/* --- LOGO --- */
+.logo-on-light { display: none; }
+html[data-theme-mode='light'] .logo-on-light { display: block; }
+html[data-theme-mode='light'] .logo-on-dark { display: none; }
+
 /* --- TRANSITION GUARD --- */
 .disable-transitions,
 .disable-transitions * {
@@ -161,6 +166,11 @@ body {
   font-weight: 600;
 }
 
+/* Yarım sütundaki başlık dar masaüstünde uzun kelimeyi sütun dışına taşırmaz */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  #about .section-title-et { font-size: 2.75rem; }
+}
+
 .section-subtitle-et {
   font-size: 1.05rem;
   color: var(--mist);
@@ -191,7 +201,7 @@ body {
 .hero h1 {
   font-family: var(--font-display), sans-serif;
   font-size: clamp(3rem, 10vw, 7rem);
-  line-height: 0.9;
+  line-height: 1.06;
   color: var(--white);
   letter-spacing: -1px;
   margin-bottom: 2rem;
@@ -257,6 +267,15 @@ button.btn-fill {
 .btn-ghost:hover {
   background: var(--cyan);
   color: var(--void);
+}
+
+/* Üst menü düğmeleri: dar alanda tek satırda kalır */
+.btn-fill.btn-compact,
+.btn-ghost.btn-compact {
+  padding: 0.625rem 1rem;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  white-space: nowrap;
 }
 
 /* --- CARDS --- */

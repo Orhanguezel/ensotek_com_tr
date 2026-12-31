@@ -1,4 +1,4 @@
-import { publicUrl, recordLanguages, redirectToLocalizedSlugOrNotFound } from '@/lib/public-seo';
+import { pageTitle, publicUrl, recordLanguages, redirectToLocalizedSlugOrNotFound } from '@/lib/public-seo';
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import { getTranslations } from 'next-intl/server';
@@ -61,7 +61,7 @@ export async function generateMetadata({
   const product = await fetchProduct(slug, locale);
   if (!product) return {};
   return {
-    title: product.meta_title ?? product.title,
+    title: pageTitle(product.meta_title ?? product.title),
     description: product.meta_description ?? product.summary ?? product.description ?? undefined,
     alternates: {
       canonical: publicUrl(locale, `/products/${slug}`),

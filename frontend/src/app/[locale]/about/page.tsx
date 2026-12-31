@@ -1,4 +1,4 @@
-import { publicUrl } from '@/lib/public-seo';
+import { pageTitle, publicUrl } from '@/lib/public-seo';
 import type { Metadata } from 'next';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { hasLocale } from '@/i18n/locales';
@@ -57,7 +57,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const about = await fetchCustomPage('about', locale);
   return {
-    title: about?.meta_title ?? about?.title ?? 'Hakkımızda | Ensotek',
+    title: pageTitle(about?.meta_title ?? about?.title ?? 'Hakkımızda | Ensotek'),
     description: about?.meta_description ?? about?.summary ?? undefined,
     alternates: {
       canonical: publicUrl(locale, `/about`),

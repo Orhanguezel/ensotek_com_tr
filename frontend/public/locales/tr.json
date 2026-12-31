@@ -270,11 +270,6 @@
         }
       }
     },
-    "testimonial": {
-      "quote": "Ensotek'in soğutma kulesi sistemleri, tesisimizde beklentilerin çok üzerinde performans gösterdi. Teknik ekibin kurulum ve bakım desteği mükemmeldi. 40 yıllık deneyimleri gerçekten hissediliyor.",
-      "author": "Ahmet Yılmaz",
-      "company": "Teknik Müdür, Enerji A.Ş."
-    },
     "cta": {
       "label": "Başlayalım",
       "title": "Projeniz İçin Teklif Alın",
@@ -426,7 +421,7 @@
   "seo": {
     "home": {
       "title": "Ensotek — Endüstriyel Soğutma Kulesi Sistemleri",
-      "description": "Counterflow, crossflow ve kapalı devre soğutma kulesi sistemleri. ISO 9001 sertifikalı, 25+ yıl deneyim, 40+ ülke."
+      "description": "Counterflow, crossflow ve kapalı devre soğutma kulesi sistemleri. ISO 9001 sertifikalı, 40+ yıl deneyim, 40+ ülke."
     },
     "products": {
       "title": "Soğutma Kulesi Ürünleri — Ensotek",

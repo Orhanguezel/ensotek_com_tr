@@ -49,19 +49,29 @@
 
 .tile,
 .tileLarge {
-  position: relative;
-  display: block;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
+  min-width: 0;
   min-height: 0;
   border: 1px solid var(--color-border-strong);
-  background: var(--color-bg-panel);
-  isolation: isolate;
+  background: var(--color-bg-secondary);
 }
 
 .tileLarge { grid-row: 1 / span 2; }
 
 .tile:focus-visible,
 .tileLarge:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+
+/* Yazı görselin üstüne binmez: görsel üstte, ad altta ayrı şeritte. */
+.tileMedia {
+  position: relative;
+  display: block;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--color-bg-panel);
+}
 
 .tileImage {
   object-fit: cover;
@@ -71,18 +81,6 @@
 
 .tile:hover .tileImage,
 .tileLarge:hover .tileImage { transform: scale(1.04); }
-
-.tileShade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    color-mix(in srgb, var(--void) 92%, transparent) 0%,
-    color-mix(in srgb, var(--void) 45%, transparent) 45%,
-    transparent 75%
-  );
-  pointer-events: none;
-}
 
 .tileIndex {
   position: absolute;
@@ -99,12 +97,13 @@
 }
 
 .tileBody {
-  position: absolute;
-  inset: auto 0 0 0;
+  position: relative;
   display: grid;
+  flex: 0 0 auto;
   gap: 6px;
-  padding: 16px 52px 16px 16px;
-  color: var(--white);
+  padding: 12px 40px 12px 14px;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-primary);
 }
 
 .tileCategory {
@@ -117,7 +116,7 @@
 
 .tileTitle {
   font-family: var(--font-display), sans-serif;
-  font-size: clamp(14px, 1.15vw, 19px);
+  font-size: 14px;
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: 0.5px;
@@ -125,12 +124,15 @@
   overflow-wrap: anywhere;
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 4;
   overflow: hidden;
 }
 
-.tileLarge .tileBody { padding: 22px 60px 22px 22px; }
-.tileLarge .tileTitle { font-size: clamp(18px, 1.6vw, 26px); -webkit-line-clamp: 4; }
+/* Küçük kartta kategori gizli: kategoriler zaten altta çip olarak listelenir. */
+.tile .tileCategory { display: none; }
+
+.tileLarge .tileBody { padding: 16px 52px 16px 18px; }
+.tileLarge .tileTitle { font-size: clamp(18px, 1.5vw, 23px); -webkit-line-clamp: 5; }
 
 .tileArrow {
   position: absolute;
@@ -192,11 +194,12 @@
     gap: 10px;
     min-height: 0;
   }
-  .tileLarge { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 16 / 10; }
-  .tile { aspect-ratio: 1 / 1; }
-  .tileBody { padding: 12px 40px 12px 12px; gap: 4px; }
-  .tileLarge .tileBody { padding: 16px 48px 16px 16px; }
-  .tileTitle { font-size: 12px; letter-spacing: 0.3px; }
+  .tileLarge { grid-column: 1 / -1; grid-row: auto; }
+  .tileLarge .tileMedia { flex: none; aspect-ratio: 16 / 10; }
+  .tile .tileMedia { flex: none; aspect-ratio: 4 / 3; }
+  .tileBody { padding: 10px 34px 10px 12px; gap: 4px; }
+  .tileLarge .tileBody { padding: 12px 44px 12px 14px; }
+  .tileTitle { font-size: 12px; letter-spacing: 0; -webkit-line-clamp: 5; }
   .tileLarge .tileTitle { font-size: clamp(16px, 4.6vw, 22px); }
   .tileCategory { font-size: 9px; letter-spacing: 2px; }
   .tileArrow { right: 12px; bottom: 14px; width: 16px; height: 16px; }
