@@ -1,3 +1,5 @@
+import type { ContactInfo } from '@/lib/api';
+
 type DatasheetProduct = {
   title: string;
   slug: string;
@@ -20,7 +22,7 @@ function pdfText(value: string): string {
   return value.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
 }
 
-function linesForProduct(product: DatasheetProduct, locale: string): string[] {
+function linesForProduct(product: DatasheetProduct, locale: string, contact: ContactInfo, website: string): string[] {
   const specs = Object.entries(product.specifications ?? {}).slice(0, 12);
   const labels = locale === 'tr'
     ? { code: 'Model Kodu', desc: 'Aciklama', specs: 'Teknik Ozellikler', contact: 'Iletisim' }
@@ -37,12 +39,12 @@ function linesForProduct(product: DatasheetProduct, locale: string): string[] {
     ...(specs.length > 0 ? specs.map(([key, value]) => `${clean(key)}: ${clean(value)}`) : ['Capacity: Project-specific thermal selection', 'Material: FRP / CTP composite body', 'Application: Industrial process cooling']),
     '',
     labels.contact,
-    'ensotek@ensotek.com.tr | +90 212 613 33 01 | www.ensotek.com.tr',
+    [contact.email, contact.phone, website].filter(Boolean).map(clean).join(' | '),
   ];
 }
 
-export function buildDatasheetPdf(product: DatasheetProduct, locale: string): Buffer {
-  const text = linesForProduct(product, locale).slice(0, 28);
+export function buildDatasheetPdf(product: DatasheetProduct, locale: string, contact: ContactInfo, website: string): Buffer {
+  const text = linesForProduct(product, locale, contact, website).slice(0, 28);
   const content = [
     'BT',
     '/F1 20 Tf',

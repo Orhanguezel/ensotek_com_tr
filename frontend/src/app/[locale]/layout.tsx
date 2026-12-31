@@ -5,8 +5,9 @@ import type { Metadata } from 'next';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import { notFound } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
-import { setRequestLocale } from 'next-intl/server';
-import { AVAILABLE_LOCALES, FALLBACK_LOCALE, getLocaleMessages, hasLocale } from '@/i18n/locales';
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
+import { whatsappLink } from '@ensotek/core/contact';
+import { AVAILABLE_LOCALES, FALLBACK_LOCALE, hasLocale } from '@/i18n/locales';
 import { fetchActiveLocales, fetchSetting } from '@/i18n/server';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
@@ -92,8 +93,9 @@ export default async function LocaleLayout({
 
   setRequestLocale(locale);
 
-  const [messages, contactInfo, analyticsSetting, socialSetting] = await Promise.all([
-    Promise.resolve(getLocaleMessages(locale)),
+  const [messages, tCommon, contactInfo, analyticsSetting, socialSetting] = await Promise.all([
+    getMessages({ locale }),
+    getTranslations({ locale, namespace: 'common' }),
     fetchContactInfo(locale),
     fetchSetting('ga4_measurement_id', locale, { revalidate: 300 }),
     fetchSetting('socials', locale, { revalidate: 300 }),
@@ -113,15 +115,16 @@ export default async function LocaleLayout({
         logo: `${SITE_URL}/ensotek_icon_512.png`,
         description:
           'Endüstriyel soğutma kuleleri, CTP/FRP kule üretimi, mühendislik, montaj, bakım ve modernizasyon hizmetleri.',
-        telephone: contactInfo.phone || '+90 212 613 33 01',
-        email: contactInfo.email || 'ensotek@ensotek.com.tr',
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress:
-            contactInfo.address || 'Oruçreis Mah. Tekstilkent Sit. A17 Blok No:41',
-          addressLocality: contactInfo.city || 'Esenler / İstanbul',
-          addressCountry: contactInfo.country || 'TR',
-        },
+        telephone: contactInfo.phone || undefined,
+        email: contactInfo.email || undefined,
+        ...(contactInfo.address ? {
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: contactInfo.address,
+            addressLocality: contactInfo.city || undefined,
+            addressCountry: contactInfo.country || undefined,
+          },
+        } : {}),
         sameAs: socialLinks.map(({ href }) => href),
         knowsAbout: [
           'Soğutma kulesi',
@@ -159,8 +162,7 @@ export default async function LocaleLayout({
         <main>{children}</main>
         <Footer contactInfo={contactInfo} socialLinks={socialLinks} />
         <ClientShell
-          whatsappNumber={contactInfo.phone_2 || contactInfo.phone}
-          whatsappMessage="Merhaba, Ensotek soğutma kulesi çözümleri hakkında bilgi almak istiyorum."
+          whatsappHref={whatsappLink(contactInfo, contactInfo.whatsapp_message?.trim() || tCommon('whatsappMessage'))}
         />
       </NextIntlClientProvider>
       {/^G-[A-Z0-9]+$/.test(measurementId) && <ConsentGate locale={locale}><LeadEvents measurementId={measurementId} locale={locale} /><GoogleAnalytics gaId={measurementId} /></ConsentGate>}

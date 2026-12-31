@@ -416,7 +416,8 @@
     "loading": "Yükleniyor...",
     "error": "Bir hata oluştu",
     "seeAll": "Tümünü Gör",
-    "back": "Geri"
+    "back": "Geri",
+    "whatsappMessage": "Merhaba, Ensotek soğutma kulesi çözümleri hakkında bilgi almak istiyorum."
   },
   "errors": {
     "notFound": "Sayfa bulunamadı",

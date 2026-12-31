@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
-import { API_BASE_URL } from '@/lib/utils';
+import { fetchSetting } from '@/i18n/server';
+import type { ContactInfo } from '@/lib/api';
+import { API_BASE_URL, SITE_URL } from '@/lib/utils';
 import { buildDatasheetPdf } from '@/lib/datasheet-pdf';
 
 export async function GET(req: Request, { params }: { params: Promise<{ slug: string }> }) {
@@ -10,7 +12,9 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
   });
   if (!res.ok) return NextResponse.json({ error: 'not_found' }, { status: 404 });
   const product = await res.json();
-  const pdf = buildDatasheetPdf(product, locale);
+  const setting = await fetchSetting('contact_info', locale, { revalidate: 3600 });
+  const contact = (setting?.value && typeof setting.value === 'object' ? setting.value : {}) as ContactInfo;
+  const pdf = buildDatasheetPdf(product, locale, contact, new URL(SITE_URL).host);
   return new NextResponse(new Uint8Array(pdf), {
     headers: {
       'Content-Type': 'application/pdf',

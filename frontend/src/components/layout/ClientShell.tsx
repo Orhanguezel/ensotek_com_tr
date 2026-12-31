@@ -8,15 +8,10 @@ const WhatsAppFloating = dynamic(
   { ssr: false },
 );
 
-type Props = {
-  whatsappNumber?: string;
-  whatsappMessage?: string;
-};
-
-export function ClientShell({ whatsappNumber, whatsappMessage }: Props) {
+export function ClientShell({ whatsappHref }: { whatsappHref: string }) {
   return (
     <>
-      <WhatsAppFloating number={whatsappNumber} message={whatsappMessage} />
+      <WhatsAppFloating href={whatsappHref} />
       <ScrollToTop />
     </>
   );

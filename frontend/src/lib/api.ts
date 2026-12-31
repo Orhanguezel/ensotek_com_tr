@@ -173,10 +173,15 @@ export interface ContactInfo {
   phone_2?: string;
   phone_is_whatsapp?: boolean;
   phone_2_is_whatsapp?: boolean;
+  whatsapp?: string;
+  whatsapp_enabled?: boolean;
+  whatsapp_message?: string;
   email?: string;
   email_2?: string;
   address?: string;
   address_label?: string;
+  address_2?: string;
+  address_2_label?: string;
   factory_address?: string;
   factory_label?: string;
   city?: string;

@@ -3,16 +3,7 @@
 import { useEffect, useState } from 'react';
 import { MessageCircle } from 'lucide-react';
 
-type Props = {
-  number?: string;
-  message?: string;
-};
-
-function cleanWhatsAppNumber(value: string): string {
-  return value.replace(/\D/g, '').replace(/^00/, '');
-}
-
-export function WhatsAppFloating({ number, message }: Props) {
+export function WhatsAppFloating({ href }: { href: string }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -20,15 +11,11 @@ export function WhatsAppFloating({ number, message }: Props) {
     return () => window.clearTimeout(timer);
   }, []);
 
-  const finalNumber = number || process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '+90 531 880 31 51';
-  const cleanNumber = cleanWhatsAppNumber(finalNumber);
-  if (!cleanNumber || !visible) return null;
-
-  const text = message ? `?text=${encodeURIComponent(message)}` : '';
+  if (!href || !visible) return null;
 
   return (
     <a
-      href={`https://wa.me/${cleanNumber}${text}`}
+      href={href}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="WhatsApp"

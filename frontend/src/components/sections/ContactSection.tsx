@@ -9,6 +9,7 @@ import { contactService } from '@/features/contact/contact.service';
 import { Reveal } from '@/components/motion/Reveal';
 import { SectionHeader } from '@/components/patterns/SectionHeader';
 import { MapPin, Phone, Mail, Clock, Factory, MessageCircle } from 'lucide-react';
+import { phoneWhatsappLink } from '@ensotek/core/contact';
 import type { ContactInfo } from '@/lib/api';
 
 const schema = z.object({
@@ -53,15 +54,15 @@ export function ContactSection({ contactInfo, initialMessage = '', headingLevel 
 
   const phone1 = contactInfo?.phone;
   const phone2 = contactInfo?.phone_2;
-  const phone1Wa = contactInfo?.phone_is_whatsapp ?? false;
-  const phone2Wa = contactInfo?.phone_2_is_whatsapp ?? false;
+  const phone1Wa = contactInfo ? phoneWhatsappLink(contactInfo, 'phone') : '';
+  const phone2Wa = contactInfo ? phoneWhatsappLink(contactInfo, 'phone_2') : '';
   const email1 = contactInfo?.email;
   const email2 = contactInfo?.email_2;
-  const headquartersLabel = contactInfo?.address_label ?? (locale === 'en' ? 'Headquarters' : locale === 'de' ? 'Hauptsitz' : 'Merkez');
-  const factoryLabel = contactInfo?.factory_label ?? (locale === 'en' ? 'Factory' : locale === 'de' ? 'Fabrik' : 'Fabrika');
+  const headquartersLabel = contactInfo?.address_label || (locale === 'en' ? 'Headquarters' : locale === 'de' ? 'Hauptsitz' : 'Merkez');
+  const factoryLabel = contactInfo?.address_2_label || contactInfo?.factory_label || (locale === 'en' ? 'Factory' : locale === 'de' ? 'Fabrik' : 'Fabrika');
+  const factoryAddress = contactInfo?.address_2 || contactInfo?.factory_address;
   const phoneLabel = locale === 'en' ? 'Phone / WhatsApp' : locale === 'de' ? 'Telefon / WhatsApp' : 'Telefon / WhatsApp';
 
-  const waLink = (raw: string) => `https://wa.me/${raw.replace(/[^0-9]/g, '')}`;
   const telLink = (raw: string) => `tel:${raw.replace(/\s/g, '')}`;
 
   const inputClass =
@@ -105,7 +106,7 @@ export function ContactSection({ contactInfo, initialMessage = '', headingLevel 
                           </a>
                           {phone1Wa && (
                             <a
-                              href={waLink(phone1)}
+                              href={phone1Wa}
                               target="_blank"
                               rel="noopener noreferrer"
                               aria-label="WhatsApp"
@@ -123,7 +124,7 @@ export function ContactSection({ contactInfo, initialMessage = '', headingLevel 
                           </a>
                           {phone2Wa && (
                             <a
-                              href={waLink(phone2)}
+                              href={phone2Wa}
                               target="_blank"
                               rel="noopener noreferrer"
                               aria-label="WhatsApp"
@@ -182,7 +183,7 @@ export function ContactSection({ contactInfo, initialMessage = '', headingLevel 
               )}
 
               {/* Factory */}
-              {contactInfo?.factory_address && (
+              {factoryAddress && (
                 <div className="flex items-start gap-4">
                   <div className="size-10 border border-(--color-border) flex items-center justify-center flex-shrink-0 mt-0.5">
                     <Factory size={16} className="text-(--color-accent)" />
@@ -191,7 +192,7 @@ export function ContactSection({ contactInfo, initialMessage = '', headingLevel 
                     <div className="text-xs text-(--color-text-muted) uppercase tracking-wider mb-1 font-[family-name:var(--font-display)]">
                       {factoryLabel}
                     </div>
-                    <div className="text-sm text-(--color-text-secondary)">{contactInfo.factory_address}</div>
+                    <div className="text-sm text-(--color-text-secondary)">{factoryAddress}</div>
                   </div>
                 </div>
               )}

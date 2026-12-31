@@ -416,7 +416,8 @@
     "loading": "Loading...",
     "error": "An error occurred",
     "seeAll": "See All",
-    "back": "Back"
+    "back": "Back",
+    "whatsappMessage": "Hello, I would like to get information about Ensotek cooling tower solutions."
   },
   "errors": {
     "notFound": "Page not found",
