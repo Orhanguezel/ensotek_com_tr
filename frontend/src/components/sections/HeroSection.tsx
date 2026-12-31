@@ -2,6 +2,7 @@ import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { useLocale } from 'next-intl';
 import { ArrowRight, ChevronDown } from 'lucide-react';
+import { experienceYears } from '@ensotek/core/company';
 import type { HeroStats } from '@/lib/api';
 import { HeroProductShowcase, type ShowcaseProduct, type ShowcaseChip } from './HeroProductShowcase';
 
@@ -16,7 +17,7 @@ export function HeroSection({ heroStats, showcase }: Props) {
   const locale = useLocale();
 
   const STATS = [
-    { key: 'years',     value: heroStats?.years     ?? '40+' },
+    { key: 'years',     value: heroStats?.years     ?? `${experienceYears()}+` },
     { key: 'towers',    value: heroStats?.towers    ?? '5000+' },
     { key: 'countries', value: heroStats?.countries ?? '40+' },
   ];

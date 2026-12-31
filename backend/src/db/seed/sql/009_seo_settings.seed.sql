@@ -19,7 +19,7 @@ VALUES
 (UUID(), 'seo_pages', 'tr', JSON_OBJECT(
   'home', JSON_OBJECT(
     'title', 'Ensotek — Endüstriyel Soğutma Kulesi Sistemleri',
-    'description', 'Açık devre, kapalı devre ve evaporatif soğutma kuleleri. ISO 9001 sertifikalı, 40+ yıl deneyim. Türkiye''nin en büyük soğutma kulesi üretim tesisi.',
+    'description', 'Açık devre, kapalı devre ve evaporatif soğutma kuleleri. ISO 9001 sertifikalı, {{experience_years}}+ yıl deneyim. Türkiye''nin en büyük soğutma kulesi üretim tesisi.',
     'og_image', 'https://res.cloudinary.com/dbozv7wqd/image/upload/v1752786288/uploads/metahub/about-images/closed-circuit-water-cooling-towers1-1752786287184-840184158.webp',
     'no_index', false
   ),
@@ -48,8 +48,8 @@ VALUES
     'no_index', false
   ),
   'about', JSON_OBJECT(
-    'title', 'Hakkımızda — 40 Yıllık Endüstriyel Deneyim | Ensotek',
-    'description', 'Ensotek, 1986''dan bu yana ISO 9001 sertifikalı üretici olarak 5.000''den fazla soğutma kulesi kurulumu tamamladı. Türkiye''nin en büyük soğutma kulesi üretim tesisi.',
+    'title', 'Hakkımızda — {{experience_years}} Yıllık Endüstriyel Deneyim | Ensotek',
+    'description', 'Ensotek, {{founded_year}} yılından bu yana üretim yapan ISO 9001 sertifikalı bir üretici olarak 5.000''den fazla soğutma kulesi kurulumu tamamladı. Türkiye''nin en büyük soğutma kulesi üretim tesisi.',
     'og_image', 'https://res.cloudinary.com/dbozv7wqd/image/upload/v1752786288/uploads/metahub/about-images/closed-circuit-water-cooling-towers1-1752786287184-840184158.webp',
     'no_index', false
   ),
@@ -126,7 +126,7 @@ VALUES
 (UUID(), 'seo_pages', 'en', JSON_OBJECT(
   'home', JSON_OBJECT(
     'title', 'Ensotek — Industrial Cooling Tower Systems',
-    'description', 'Open circuit, closed circuit and evaporative cooling towers. ISO 9001 certified, 40+ years of experience. Turkey''s largest cooling tower production facility.',
+    'description', 'Open circuit, closed circuit and evaporative cooling towers. ISO 9001 certified, {{experience_years}}+ years of experience. Turkey''s largest cooling tower production facility.',
     'og_image', 'https://res.cloudinary.com/dbozv7wqd/image/upload/v1752786288/uploads/metahub/about-images/closed-circuit-water-cooling-towers1-1752786287184-840184158.webp',
     'no_index', false
   ),
@@ -155,8 +155,8 @@ VALUES
     'no_index', false
   ),
   'about', JSON_OBJECT(
-    'title', 'About Us — 40+ Years of Industrial Excellence | Ensotek',
-    'description', 'Ensotek has been ISO 9001 certified since 1986 with over 5,000 cooling tower installations. Turkey''s largest cooling tower production facility.',
+    'title', 'About Us — {{experience_years}}+ Years of Industrial Excellence | Ensotek',
+    'description', 'ISO 9001 certified manufacturer established in {{founded_year}}, with over 5,000 cooling tower installations. Turkey''s largest cooling tower production facility.',
     'og_image', '',
     'no_index', false
   ),
@@ -233,7 +233,7 @@ INSERT INTO `site_settings` (`id`, `key`, `locale`, `value`, `created_at`, `upda
 VALUES
 (UUID(), 'llms_txt', '*', JSON_QUOTE(CONCAT(
   '# Ensotek — Industrial Cooling Tower Systems\n\n',
-  '> Turkey''s largest cooling tower manufacturer. ISO 9001 certified since 1986. 40+ years of experience in open-circuit, closed-circuit and evaporative cooling tower systems.\n\n',
+  '> Turkey''s largest cooling tower manufacturer. Established in {{founded_year}}, ISO 9001 certified. {{experience_years}}+ years of experience in open-circuit, closed-circuit and evaporative cooling tower systems.\n\n',
   'Ensotek (ENSOTEK Su Soğutma Kuleleri ve Teknolojileri Mühendislik San.Tic. Ltd. Şti.) designs and manufactures FRP (CTP/GFK) cooling towers for industrial and HVAC applications. Production facility in Ankara; headquarters in Istanbul.\n\n',
   '## Products\n',
   '- [Açık Tip Su Soğutma Kuleleri (CTP/DCTP/TCTP)](https://www.ensotek.com.tr/tr/urunler): Open-circuit cooling towers, single/double/triple cell, capacity 90.000 — 10.400.000 kcal/h.\n',

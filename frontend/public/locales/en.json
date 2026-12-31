@@ -12,7 +12,7 @@
     "catalogCta": "Catalog"
   },
   "footer": {
-    "description": "Ensotek has been manufacturing open circuit, closed circuit and evaporative cooling tower systems for over 40 years. Turkey's largest cooling tower manufacturer.",
+    "description": "Ensotek has been manufacturing open circuit, closed circuit and evaporative cooling tower systems for over {{experience_years}} years. Turkey's largest cooling tower manufacturer.",
     "products": "Products",
     "company": "Company",
     "gallery": "Gallery",
@@ -38,7 +38,7 @@
       "line1": "Industrial",
       "line2": "Cooling",
       "line3": "Systems",
-      "subtitle": "40+ years of expertise in open circuit, closed circuit and evaporative cooling systems. Turkey's largest cooling tower production facility. ISO 9001 certified.",
+      "subtitle": "{{experience_years}}+ years of expertise in open circuit, closed circuit and evaporative cooling systems. Turkey's largest cooling tower production facility. ISO 9001 certified.",
       "cta1": "Explore Products",
       "cta2": "Get a Quote",
       "stat": {
@@ -62,8 +62,8 @@
     },
     "about": {
       "label": "About Us",
-      "title": "40 Years of Industrial Excellence",
-      "description": "Ensotek has been ISO 9001 certified since 1986 and has completed over 5,000 cooling tower installations. Operating Turkey's largest cooling tower production facility with offices in Istanbul and a factory in Ankara.",
+      "title": "{{experience_years}} Years of Industrial Excellence",
+      "description": "Ensotek is an ISO 9001 certified manufacturer established in {{founded_year}} and has completed over 5,000 cooling tower installations. Operating Turkey's largest cooling tower production facility with offices in Istanbul and a factory in Ankara.",
       "feature1": "ISO 9001:2015 quality management system certification",
       "feature2": "Fully integrated production capacity with Istanbul office and Ankara factory",
       "feature3": "Project experience and technical support in 40+ countries",
@@ -261,7 +261,7 @@
           "label": "Completed Projects"
         },
         "experience": {
-          "value": "40+",
+          "value": "{{experience_years}}+",
           "label": "Years Experience"
         },
         "capacity": {
@@ -421,7 +421,7 @@
   "seo": {
     "home": {
       "title": "Ensotek — Industrial Cooling Tower Systems",
-      "description": "Counterflow, crossflow and closed-circuit cooling tower systems. ISO 9001 certified, 25+ years experience, 40+ countries."
+      "description": "Counterflow, crossflow and closed-circuit cooling tower systems. ISO 9001 certified, {{experience_years}}+ years experience, 40+ countries."
     },
     "products": {
       "title": "Cooling Tower Products — Ensotek",

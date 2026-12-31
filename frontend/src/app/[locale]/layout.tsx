@@ -1,3 +1,4 @@
+import { experienceYears } from '@ensotek/core/company';
 import { LeadEvents } from '../../../../../packages/shared-ui/public/components/analytics/LeadEvents';
 import { ConsentGate } from '../../../../../packages/shared-ui/public/components/analytics/ConsentGate';
 import { socialLinksFromSetting } from '@/lib/social-links';
@@ -44,7 +45,7 @@ export async function generateMetadata({
       default: 'Ensotek — Endüstriyel Soğutma Kulesi Sistemleri',
       template: '%s — Ensotek',
     },
-    description: 'Açık devre, kapalı devre ve evaporatif soğutma kuleleri. ISO 9001 sertifikalı, 40+ yıl deneyim. Türkiye\'nin en büyük soğutma kulesi üretim tesisi.',
+    description: `Açık devre, kapalı devre ve evaporatif soğutma kuleleri. ISO 9001 sertifikalı, ${experienceYears()}+ yıl deneyim. Türkiye'nin en büyük soğutma kulesi üretim tesisi.`,
     alternates: {
       canonical: `${SITE_URL}/${safeLocale}`,
       languages: buildLanguageAlternates('/'),

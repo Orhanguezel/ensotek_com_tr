@@ -1,3 +1,4 @@
+import { registerCompanyYears } from '@ensotek/shared-backend/plugins/companyYears';
 import { registerRateLimit, TRUST_PROXY } from '@ensotek/shared-backend/plugins/rateLimit';
 import { registerTanitioContent } from '@ensotek/shared-backend/integrations/tanitio';
 import { pool as contentPool } from './db/client';
@@ -56,6 +57,7 @@ export async function createApp() {
   });
 
   await registerRateLimit(app);
+  registerCompanyYears(app);
 
   await app.register(fastifySwagger, {
     openapi: {
