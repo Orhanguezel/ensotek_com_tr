@@ -8,6 +8,7 @@ import { API_BASE_URL, SITE_URL, resolvePublicAssetUrl } from '@/lib/utils';
 import { Link } from '@/i18n/navigation';
 import { ArrowLeft } from 'lucide-react';
 import type { Product } from '@/lib/api';
+import { productFaqSchema } from '@ensotek/core/product-faq';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { DatasheetRequestButton } from '@/components/products/DatasheetRequestButton';
 import { ProductGallery } from '@/components/products/ProductGallery';
@@ -46,7 +47,7 @@ function jsonLdProduct(product: Product, locale: string, slug: string) {
     url: publicUrl(locale, `/products/${slug}`),
     brand: { '@type': 'Brand', name: 'Ensotek' },
     manufacturer: { '@type': 'Organization', name: 'Ensotek' },
-    category: 'Endüstriyel soğutma kulesi',
+    category: product.category?.name || undefined,
   };
 }
 
@@ -93,7 +94,7 @@ export default async function ProductDetailPage({
     // Backend yabanci slug'i cozup istenen dilin kaydini dondurur; adres o dilin gercek slug'ina tasinir.
     permanentRedirect(publicUrl(locale, `/products/${encodeURIComponent(product.slug)}`).replace(SITE_URL, ''));
   }
-  const productSchema = jsonLdProduct(product, locale, slug);
+  const schemas = [jsonLdProduct(product, locale, slug), productFaqSchema(product.content ?? product.description)].filter((schema) => schema !== null);
   const hasSpecs = product.specifications && Object.keys(product.specifications).length > 0;
 
   const heroImage = resolvePublicAssetUrl(product.image_url);
@@ -109,7 +110,7 @@ export default async function ProductDetailPage({
       <script
         id={`jsonld-product-${slug}`}
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas).replace(/</g, '\\u003c') }}
       />
       <div className="section-py">
         <div className="mx-auto max-w-4xl px-6 lg:px-8">
@@ -149,7 +150,7 @@ export default async function ProductDetailPage({
           )}
           {hasSpecs && (
             <div className="mt-12 border border-(--color-border)">
-              {Object.entries(product.specifications!).slice(0, 12).map(([key, value], index) => (
+              {Object.entries(product.specifications!).map(([key, value], index) => (
                 <div
                   key={key}
                   className={`grid gap-3 border-b border-(--color-border) px-5 py-4 last:border-b-0 md:grid-cols-[220px_1fr] ${index % 2 === 0 ? 'bg-(--panel)' : 'bg-transparent'}`}

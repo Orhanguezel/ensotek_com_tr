@@ -27,6 +27,7 @@ export interface Product {
   width?: number | null;
   height?: number | null;
   category_id?: string | null;
+  category?: { name?: string | null } | null;
   item_type?: string | null;
   is_active: boolean;
   sort_order?: number;
