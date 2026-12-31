@@ -40,9 +40,16 @@ export async function recordLanguages(section: PublicSection, id: string) {
   return languages;
 }
 
+/** Adı değişen sayfaların eski adresleri; yalnız eski adreste kayıt kalmayınca kullanılır. */
+const RENAMED_SLUGS: Partial<Record<PublicSection, Record<string, string>>> = {
+  products: { 'hava-girisi': 'hava-giris-panjuru' },
+};
+
 /** Slug baska bir dile aitse ayni icerik kimliginin istenen dildeki adresine kalici yonlendirir; karsiligi yoksa 404. */
 export async function redirectToLocalizedSlugOrNotFound(section: PublicSection, slug: string, locale: string): Promise<never> {
   const current = await publicRecords(section, locale);
+  const renamed = current.find((row) => row.slug === RENAMED_SLUGS[section]?.[slug]);
+  if (renamed) permanentRedirect(publicUrl(locale, `/${section}/${encodeURIComponent(renamed.slug)}`).replace(SITE_URL, ''));
   for (const other of routing.locales) {
     if (other === locale) continue;
     const original = (await publicRecords(section, other)).find((row) => row.slug === slug);
