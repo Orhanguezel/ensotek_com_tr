@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { FileText, Send, X } from 'lucide-react';
+import { datasheetUrl } from '@/lib/datasheetUrl';
 import { catalogResult } from '@/lib/catalogRequest';
 import type { CatalogResult } from '@/lib/catalogRequest';
 import { API_BASE_URL } from '@/lib/utils';
@@ -54,7 +55,7 @@ export function DatasheetRequestButton({ locale, productTitle, productSlug }: Pr
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState<'idle' | 'loading' | CatalogResult>('idle');
   const [form, setForm] = useState({ name: '', company: '', email: '', phone: '', consent: false });
-  const datasheetUrl = `/api/datasheets/${encodeURIComponent(productSlug)}?locale=${encodeURIComponent(locale)}`;
+  const downloadUrl = datasheetUrl(productSlug, locale);
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
@@ -72,7 +73,7 @@ export function DatasheetRequestButton({ locale, productTitle, productSlug }: Pr
           country_code: locale === 'tr' ? 'TR' : 'US',
           consent_terms: form.consent,
           consent_marketing: false,
-          catalog_url: datasheetUrl,
+          catalog_url: downloadUrl,
           message: `Datasheet request: ${productTitle}`,
         }),
       });
@@ -80,7 +81,7 @@ export function DatasheetRequestButton({ locale, productTitle, productSlug }: Pr
       setStatus(result);
       if (result === 'error') return;
       window.setTimeout(() => {
-        window.location.href = datasheetUrl;
+        window.location.href = downloadUrl;
       }, 700);
     } catch {
       setStatus('error');

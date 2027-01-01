@@ -36,7 +36,7 @@ function linesForProduct(product: DatasheetProduct, locale: string, contact: Con
     clean(product.summary || product.description || 'Industrial cooling tower product datasheet.'),
     '',
     labels.specs,
-    ...(specs.length > 0 ? specs.map(([key, value]) => `${clean(key)}: ${clean(value)}`) : ['Capacity: Project-specific thermal selection', 'Material: FRP / CTP composite body', 'Application: Industrial process cooling']),
+    ...(specs.length > 0 ? specs.map(([key, value]) => `${clean(key)}: ${clean(value)}`) : [locale === 'tr' ? 'Teknik bilgiler icin iletisime gecin.' : 'Contact us for technical specifications.']),
     '',
     labels.contact,
     [contact.email, contact.phone, website].filter(Boolean).map(clean).join(' | '),

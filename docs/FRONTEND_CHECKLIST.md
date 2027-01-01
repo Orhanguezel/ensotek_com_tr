@@ -266,3 +266,9 @@ Aşağıdaki dosyalarda `İ` taranıp **yalnız EN bağlamında** `I` ile deği�
 - [x] Kimliksiz yanıtı başarı olarak gösterme. Kayıt oluştuğunda doğrulama e-postasının başarısız veya belirsiz olabileceğini ayır. Teknik föyü yalnız kayıt oluştuğunda indir.
 - [x] Yerel birim testi ve ağ erişimi kapalı tarayıcıda iki formu başarılı, başarısız, kayıtsız ve belirsiz yanıtlarla dene.
 - [ ] Yayın onayından sonra telefon ve bilgisayarda teslim akışını doğrula. Gerçek e-posta gönderimi ayrıca onaya bağlıdır.
+
+## Teknik föy indirme adresi · 1 Ocak 2027
+
+- [x] Canlı 451b9f8 sürümünde katalog ve föy formlarını mobil ve masaüstünde yakalanan yanıtlarla kontrol et. Gerçek POST ve e-posta yok. Canlı PDF adresi 404 verdi.
+- [x] PDF isteğini Next.js içinde çöz ve ürün detayıyla aynı ürün ve yedek parça sorgusunu kullan. Yerel testte Türkçe ve İngilizce nozul ile çift hücreli kule için PDF doğrulandı.
+- [ ] Yayın onayından sonra genel PDF adreslerini ve indirmeyi tekrar kontrol et.

@@ -4,7 +4,8 @@ import { setRequestLocale } from 'next-intl/server';
 import { getTranslations } from 'next-intl/server';
 import { hasLocale } from '@/i18n/locales';
 import { notFound, permanentRedirect } from 'next/navigation';
-import { API_BASE_URL, SITE_URL, resolvePublicAssetUrl } from '@/lib/utils';
+import { fetchProduct } from '@/lib/fetchProduct';
+import { SITE_URL, resolvePublicAssetUrl } from '@/lib/utils';
 import { Link } from '@/i18n/navigation';
 import { ArrowLeft } from 'lucide-react';
 import type { Product } from '@/lib/api';
@@ -12,24 +13,6 @@ import { productFaqSchema } from '@ensotek/core/product-faq';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { DatasheetRequestButton } from '@/components/products/DatasheetRequestButton';
 import { ProductGallery } from '@/components/products/ProductGallery';
-
-async function fetchByItemType(slug: string, locale: string, itemType: 'product' | 'sparepart'): Promise<Product | null> {
-
-    const res = await fetch(
-      `${API_BASE_URL}/products/by-slug/${encodeURIComponent(slug)}?item_type=${itemType}&locale=${locale}`,
-      { next: { revalidate: 3600 } },
-    );
-    if (res.status === 404) return null;
-    if (!res.ok) throw new Error(`Product API: ${res.status}`);
-    return res.json();
-
-}
-
-async function fetchProduct(slug: string, locale: string): Promise<Product | null> {
-  const product = await fetchByItemType(slug, locale, 'product');
-  if (product) return product;
-  return fetchByItemType(slug, locale, 'sparepart');
-}
 
 function jsonLdProduct(product: Product, locale: string, slug: string) {
   const image = product.image_url

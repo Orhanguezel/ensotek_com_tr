@@ -32,6 +32,8 @@ const nextConfig: NextConfig = {
       { source: '/tr/referanslar/:path*', destination: '/tr/references/:path*' },
       { source: '/tr/iletisim', destination: '/tr/contact' },
       { source: '/tr/galeri/:path*', destination: '/tr/gallery/:path*' },
+      // The public /api/ prefix belongs to the backend. Resolve PDF requests inside Next.
+      { source: '/datasheets/:slug.pdf', destination: '/api/datasheets/:slug' },
       { source: '/uploads/:path*', destination: `${backendBase}/uploads/:path*` },
       { source: '/media/:path*',   destination: `${backendBase}/media/:path*` },
       { source: '/storage/:path*', destination: `${backendBase}/storage/:path*` },
