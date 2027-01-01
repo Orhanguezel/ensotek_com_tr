@@ -272,3 +272,6 @@ Aşağıdaki dosyalarda `İ` taranıp **yalnız EN bağlamında** `I` ile deği�
 - [x] Canlı 451b9f8 sürümünde katalog ve föy formlarını mobil ve masaüstünde yakalanan yanıtlarla kontrol et. Gerçek POST ve e-posta yok. Canlı PDF adresi 404 verdi.
 - [x] PDF isteğini Next.js içinde çöz ve ürün detayıyla aynı ürün ve yedek parça sorgusunu kullan. Yerel testte Türkçe ve İngilizce nozul ile çift hücreli kule için PDF doğrulandı.
 - [ ] Yayın onayından sonra genel PDF adreslerini ve indirmeyi tekrar kontrol et.
+
+- [x] Teknik föylerde gömülü Noto Sans ile Türkçe harfler, ölçü birimleri ve çok sayfalı metin akışı. PDF metin testleri için Poppler (pdftotext) gerekir.
+- [x] Ürün detayında ve föyde teknik özellik alanları aynı dil etiketlerini kullanıyor.

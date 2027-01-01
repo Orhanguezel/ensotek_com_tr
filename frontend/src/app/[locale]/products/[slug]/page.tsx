@@ -1,3 +1,4 @@
+import { specificationLabel } from '@/lib/specificationLabel';
 import { pageTitle, publicUrl, recordLanguages, redirectToLocalizedSlugOrNotFound } from '@/lib/public-seo';
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
@@ -138,7 +139,7 @@ export default async function ProductDetailPage({
                   key={key}
                   className={`grid gap-3 border-b border-(--color-border) px-5 py-4 last:border-b-0 md:grid-cols-[220px_1fr] ${index % 2 === 0 ? 'bg-(--panel)' : 'bg-transparent'}`}
                 >
-                  <div className="text-xs font-semibold uppercase tracking-wider text-(--cyan)">{key}</div>
+                  <div className="text-xs font-semibold uppercase tracking-wider text-(--cyan)">{specificationLabel(key, locale)}</div>
                   <div className="text-sm text-(--mist)">{value}</div>
                 </div>
               ))}

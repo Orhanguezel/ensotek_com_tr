@@ -20,7 +20,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
   if (!product) return Response.json({ error: 'not_found' }, { status: 404 });
   const setting = await fetchSetting('contact_info', locale, { revalidate: 3600 });
   const contact = (setting?.value && typeof setting.value === 'object' ? setting.value : {}) as ContactInfo;
-  const pdf = buildDatasheetPdf(product, locale, contact, new URL(SITE_URL).host);
+  const pdf = await buildDatasheetPdf(product, locale, contact, new URL(SITE_URL).host);
   return new Response(new Uint8Array(pdf), {
     headers: {
       'Content-Type': 'application/pdf',

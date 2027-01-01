@@ -1,3 +1,6 @@
+import { specificationLabel } from '@/lib/specificationLabel';
+import { join } from 'node:path';
+import PDFDocument from 'pdfkit';
 import type { ContactInfo } from '@/lib/api';
 
 type DatasheetProduct = {
@@ -10,68 +13,47 @@ type DatasheetProduct = {
 };
 
 function clean(value: unknown): string {
-  return String(value ?? '')
-    .replace(/<[^>]*>/g, ' ')
-    .normalize('NFKD')
-    .replace(/[^\x20-\x7E]/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
+  return String(value ?? '').replace(/<[^>]*>/g, ' ').normalize('NFC').replace(/\s+/g, ' ').trim();
 }
 
-function pdfText(value: string): string {
-  return value.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
-}
-
-function linesForProduct(product: DatasheetProduct, locale: string, contact: ContactInfo, website: string): string[] {
-  const specs = Object.entries(product.specifications ?? {}).slice(0, 12);
+export function buildDatasheetPdf(product: DatasheetProduct, locale: string, contact: ContactInfo, website: string): Promise<Buffer> {
   const labels = locale === 'tr'
-    ? { code: 'Model Kodu', desc: 'Aciklama', specs: 'Teknik Ozellikler', contact: 'Iletisim' }
-    : { code: 'Model Code', desc: 'Description', specs: 'Technical Specifications', contact: 'Contact' };
-  return [
-    'ENSOTEK TECHNICAL DATASHEET',
-    clean(product.title),
-    `${labels.code}: ${clean(product.product_code || product.slug)}`,
-    '',
-    labels.desc,
-    clean(product.summary || product.description || 'Industrial cooling tower product datasheet.'),
-    '',
-    labels.specs,
-    ...(specs.length > 0 ? specs.map(([key, value]) => `${clean(key)}: ${clean(value)}`) : [locale === 'tr' ? 'Teknik bilgiler icin iletisime gecin.' : 'Contact us for technical specifications.']),
-    '',
-    labels.contact,
-    [contact.email, contact.phone, website].filter(Boolean).map(clean).join(' | '),
-  ];
-}
+    ? { title: 'Teknik Bilgi Föyü', code: 'Model Kodu', desc: 'Açıklama', specs: 'Teknik Özellikler', contact: 'İletişim', inquiry: 'Teknik bilgiler için iletişime geçin.' }
+    : { title: 'Technical Datasheet', code: 'Model Code', desc: 'Description', specs: 'Technical Specifications', contact: 'Contact', inquiry: 'Contact us for technical specifications.' };
+  const title = clean(product.title);
+  const company = clean(contact.company_name) || website;
+  return new Promise((resolve, reject) => {
+    const doc = new PDFDocument({
+      size: 'A4', margin: 48, font: join(process.cwd(), 'public', 'NotoSans-Regular.ttf'),
+      info: { Title: title, Author: company },
+    });
+    const chunks: Buffer[] = [];
+    doc.on('data', (chunk: Buffer) => chunks.push(chunk));
+    doc.on('end', () => resolve(Buffer.concat(chunks)));
+    doc.on('error', reject);
 
-export function buildDatasheetPdf(product: DatasheetProduct, locale: string, contact: ContactInfo, website: string): Buffer {
-  const text = linesForProduct(product, locale, contact, website).slice(0, 28);
-  const content = [
-    'BT',
-    '/F1 20 Tf',
-    '50 790 Td',
-    `(${pdfText(text[0] ?? 'ENSOTEK TECHNICAL DATASHEET')}) Tj`,
-    '/F1 14 Tf',
-    ...text.slice(1).flatMap((line) => ['0 -24 Td', `(${pdfText(line)}) Tj`]),
-    'ET',
-  ].join('\n');
-  const objects = [
-    '<< /Type /Catalog /Pages 2 0 R >>',
-    '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
-    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>',
-    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
-    `<< /Length ${Buffer.byteLength(content)} >>\nstream\n${content}\nendstream`,
-  ];
-  let pdf = '%PDF-1.4\n';
-  const offsets = [0];
-  objects.forEach((object, index) => {
-    offsets.push(Buffer.byteLength(pdf));
-    pdf += `${index + 1} 0 obj\n${object}\nendobj\n`;
+    const accent = '#006F80';
+    const ink = '#16344B';
+    function section(label: string) {
+      if (doc.y + 75 > doc.page.height - doc.page.margins.bottom) doc.addPage();
+      doc.moveDown().fontSize(14).fillColor(accent).text(label);
+      doc.moveDown(0.25).fontSize(11).fillColor(ink);
+    }
+
+    doc.fontSize(12).fillColor(accent).text([company, labels.title].join('   /   '));
+    doc.moveDown(0.5).fontSize(24).fillColor(ink).text(title);
+    doc.fontSize(11).text([labels.code, clean(product.product_code || product.slug)].join('  ·  '));
+    const description = clean(product.summary) || clean(product.description);
+    if (description) {
+      section(labels.desc);
+      doc.text(description, { lineGap: 2 });
+    }
+    section(labels.specs);
+    const specs = Object.entries(product.specifications ?? {});
+    if (!specs.length) doc.text(labels.inquiry);
+    for (const [key, value] of specs) doc.text([specificationLabel(clean(key), locale), clean(value)].join('  ·  '), { paragraphGap: 4 });
+    section(labels.contact);
+    doc.text([contact.email, contact.phone, website].map(clean).filter(Boolean).join('   |   '));
+    doc.end();
   });
-  const xrefOffset = Buffer.byteLength(pdf);
-  pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
-  for (const offset of offsets.slice(1)) {
-    pdf += `${String(offset).padStart(10, '0')} 00000 n \n`;
-  }
-  pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`;
-  return Buffer.from(pdf, 'binary');
 }

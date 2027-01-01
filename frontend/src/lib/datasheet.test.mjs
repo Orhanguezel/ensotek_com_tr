@@ -1,4 +1,5 @@
 import { afterEach, expect, mock, test } from 'bun:test';
+import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { datasheetUrl } from './datasheetUrl';
 
@@ -30,11 +31,12 @@ for (const kind of ['product', 'sparepart', 'missing', 'error']) {
       return;
     }
     expect(response.headers.get('content-type')).toBe('application/pdf');
-    const pdf = await response.text();
-    expect(pdf.startsWith('%PDF-')).toBe(true);
-    expect(pdf).toContain('Nozul');
-    expect(pdf).not.toContain('FRP / CTP composite body');
-    expect(pdf.trimEnd().endsWith('%%EOF')).toBe(true);
+    const pdf = Buffer.from(await response.arrayBuffer());
+    expect(pdf.toString('latin1').startsWith('%PDF-')).toBe(true);
+    const text = extract(pdf);
+    expect(text).toContain('Nozul');
+    expect(text).not.toContain('FRP / CTP composite body');
+    expect(pdf.toString('latin1').trimEnd().endsWith('%%EOF')).toBe(true);
   });
 }
 
@@ -45,4 +47,37 @@ test('invalid language and path cannot reach the product API', async () => {
     const response = await GET(new Request('https://site.invalid/api/datasheets/demo?locale=' + locale), { params: Promise.resolve({ slug }) });
     expect(response.status).toBe(400);
   }
+});
+
+function extract(pdf) {
+  return execFileSync('pdftotext', ['-', '-'], { input: pdf, encoding: 'utf8' });
+}
+
+test('Turkish text survives PDF extraction across pages', async () => {
+  const { buildDatasheetPdf } = await import('./datasheet-pdf');
+  const title = 'Su Dağıtım Sistemi';
+  const pdf = await buildDatasheetPdf({
+    title, slug: 'su-dagitim-sistemi',
+    description: 'ÇĞİÖŞÜ çğıöşü Iı İi '.repeat(350) + 'Titreşim Şalteri',
+    specifications: { sicaklikEsigi: '35 °C' },
+  }, 'tr', { company_name: 'Örnek AŞ' }, 'site.invalid');
+  const text = extract(pdf);
+  expect(text.split('\f').filter(page => page.trim()).length).toBeGreaterThan(1);
+  for (const phrase of [title, 'ÇĞİÖŞÜ çğıöşü Iı İi', 'Titreşim Şalteri', 'Sıcaklık eşiği', '35 °C', 'İletişim', 'Örnek AŞ']) {
+    expect(text.replace(/\s+/g, ' ')).toContain(phrase);
+  }
+});
+
+test('English labels and technical units survive extraction', async () => {
+  const { buildDatasheetPdf } = await import('./datasheet-pdf');
+  const text = extract(await buildDatasheetPdf({ title: 'Water Distribution', slug: 'water', summary: '10 m³/h' }, 'en', {}, 'site.invalid'));
+  for (const phrase of ['Technical Datasheet', 'Water Distribution', '10 m³/h', 'Contact']) expect(text).toContain(phrase);
+});
+
+test('specification labels preserve model codes and localized keys', async () => {
+  const { specificationLabel } = await import('./specificationLabel');
+  expect(specificationLabel('baglanti', 'tr')).toBe('Bağlantı');
+  expect(specificationLabel('cellType', 'en')).toBe('Cell type');
+  expect(specificationLabel('CF-30', 'en')).toBe('CF-30');
+  expect(specificationLabel('Güç', 'tr')).toBe('Güç');
 });
