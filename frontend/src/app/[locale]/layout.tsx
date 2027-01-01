@@ -1,4 +1,3 @@
-import { experienceYears } from '@ensotek/core/company';
 import { LeadEvents } from '../../../../../packages/shared-ui/public/components/analytics/LeadEvents';
 import { ConsentGate } from '../../../../../packages/shared-ui/public/components/analytics/ConsentGate';
 import { socialLinksFromSetting } from '@/lib/social-links';
@@ -42,10 +41,12 @@ export async function generateMetadata({
   return {
     metadataBase: new URL(SITE_URL),
     title: {
-      default: 'Ensotek — Endüstriyel Soğutma Kulesi Sistemleri',
+      default: safeLocale === 'tr' ? 'Su Soğutma Kulesi Üreticisi | Ensotek' : 'Cooling Tower Manufacturer | Ensotek',
       template: '%s — Ensotek',
     },
-    description: `Açık devre, kapalı devre ve evaporatif soğutma kuleleri. ISO 9001 sertifikalı, ${experienceYears()}+ yıl deneyim. Türkiye'nin en büyük soğutma kulesi üretim tesisi.`,
+    description: safeLocale === 'tr'
+      ? 'CTP gövdeli açık ve kapalı tip su soğutma kuleleri, yedek parça, montaj ve bakım.'
+      : 'Open and closed circuit FRP cooling towers, spare parts, installation and maintenance.',
     alternates: {
       canonical: `${SITE_URL}/${safeLocale}`,
       languages: buildLanguageAlternates('/'),
@@ -114,8 +115,9 @@ export default async function LocaleLayout({
         legalName: contactInfo.company_name || undefined,
         url: SITE_URL,
         logo: `${SITE_URL}/ensotek_icon_512.png`,
-        description:
-          'Endüstriyel soğutma kuleleri, CTP/FRP kule üretimi, mühendislik, montaj, bakım ve modernizasyon hizmetleri.',
+        description: locale === 'tr'
+          ? 'CTP gövdeli açık ve kapalı tip su soğutma kulesi üretimi, montaj, bakım, modernizasyon ve yedek parça.'
+          : 'Manufacturing, installation, maintenance, modernisation and spare parts for open and closed circuit FRP cooling towers.',
         telephone: contactInfo.phone || undefined,
         email: contactInfo.email || undefined,
         ...(contactInfo.address ? {

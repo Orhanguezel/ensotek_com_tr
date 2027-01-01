@@ -16,14 +16,14 @@ type Props = {
 
 const copy = {
   tr: {
-    button: 'Teknik Datasheet İndir',
-    title: 'Teknik Datasheet',
+    button: 'Teknik Föyü İndir',
+    title: 'Teknik Föy',
     subtitle: 'Formu gönderdiğinizde teknik föy indirilecektir.',
     name: 'Ad Soyad',
     company: 'Firma',
     email: 'E-posta',
     phone: 'Telefon',
-    terms: 'KVKK aydınlatma metnini okudum ve datasheet talebim için verilerimin işlenmesini kabul ediyorum.',
+    terms: 'KVKK aydınlatma metnini okudum ve teknik föy talebim için verilerimin işlenmesini kabul ediyorum.',
     submit: 'PDF Linkini Gönder',
     loading: 'Gönderiliyor...',
     success: 'Talebiniz kaydedildi. İndirme başlatılıyor.',

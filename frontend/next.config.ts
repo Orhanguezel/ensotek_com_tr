@@ -4,6 +4,25 @@ import createNextIntlPlugin from 'next-intl/plugin';
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
+/** Dil öneki olmayan eski adresler tek adımda Türkçe sayfaya kalıcı yönlenir. */
+const UNPREFIXED_REDIRECTS = ([
+  ['/products/:path*', '/tr/urunler/:path*'],
+  ['/urunler/:path*', '/tr/urunler/:path*'],
+  ['/gallery/:path*', '/tr/galeri/:path*'],
+  ['/galeri/:path*', '/tr/galeri/:path*'],
+  ['/references', '/tr/referanslar'],
+  ['/referanslar', '/tr/referanslar'],
+  ['/blog/:path*', '/tr/blog/:path*'],
+  ['/contact', '/tr/iletisim'],
+  ['/iletisim', '/tr/iletisim'],
+  ['/about', '/tr/kurumsal'],
+  ['/kurumsal', '/tr/kurumsal'],
+  ['/offer', '/tr/teklif-al'],
+  ['/teklif-al', '/tr/teklif-al'],
+  ['/hesap-makinesi', '/tr/hesap-makinesi'],
+  ['/capacity-calculator', '/tr/hesap-makinesi'],
+] satisfies [string, string][]).map(([source, destination]) => ({ source, destination, permanent: true }));
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   serverExternalPackages: ['pdfkit'],
@@ -13,7 +32,11 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
-      { source: '/', destination: '/tr', permanent: false },
+      { source: '/', destination: '/tr', permanent: true },
+      ...UNPREFIXED_REDIRECTS,
+      { source: '/tr/about', destination: '/tr/kurumsal', permanent: true },
+      { source: '/tr/offer', destination: '/tr/teklif-al', permanent: true },
+      { source: '/tr/capacity-calculator', destination: '/tr/hesap-makinesi', permanent: true },
       { source: '/tr/products/:path*', destination: '/tr/urunler/:path*', permanent: true },
       { source: '/tr/references/:path*', destination: '/tr/referanslar/:path*', permanent: true },
       { source: '/tr/contact', destination: '/tr/iletisim', permanent: true },

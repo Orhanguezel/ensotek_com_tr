@@ -79,23 +79,21 @@ export default async function ReferencesPage({ params }: { params: Promise<{ loc
                   ? { href: ref.website_url, target: '_blank' as const, rel: 'noopener noreferrer' as const }
                   : {};
                 return (
-                  <Reveal key={ref.id} delay={Math.min(i * 50, 320)}>
-                    <Card
+                  <Card
+                      key={ref.id}
                       {...cardProps}
-                      className="group flex h-full flex-col bg-(--color-bg) p-8 border-l-2 border-transparent transition-colors hover:bg-(--color-bg-panel) hover:border-(--color-accent)"
-                      aria-label={ref.title}
+                      className="reference-card"
                     >
-                      <div className="mb-6 flex h-16 w-32 items-center justify-start overflow-hidden">
+                      <div className="reference-logo">
                         {logo ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img
                             src={logo}
                             alt={ref.featured_image_alt ?? `${ref.title} logo`}
-                            className="max-h-full max-w-full object-contain object-left"
                             loading={i < 6 ? 'eager' : 'lazy'}
                           />
                         ) : (
-                          <span className="font-[family-name:var(--font-display)] text-2xl font-semibold text-(--color-accent)">
+                          <span>
                             {ref.client_name?.slice(0, 1) ?? ref.title.slice(0, 1)}
                           </span>
                         )}
@@ -107,12 +105,12 @@ export default async function ReferencesPage({ params }: { params: Promise<{ loc
                         </div>
                       )}
 
-                      <h2 className="mb-2 font-[family-name:var(--font-display)] text-base font-semibold text-(--color-text-primary) transition-colors group-hover:text-(--color-accent)">
+                      <h2>
                         {ref.title}
                       </h2>
 
                       {ref.summary && (
-                        <p className="text-sm leading-relaxed text-(--color-text-secondary)">{ref.summary}</p>
+                        <p>{ref.summary}</p>
                       )}
 
                       {(ref.location || ref.year) && (
@@ -122,7 +120,6 @@ export default async function ReferencesPage({ params }: { params: Promise<{ loc
                         </div>
                       )}
                     </Card>
-                  </Reveal>
                 );
               })}
             </div>

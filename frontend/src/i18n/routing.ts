@@ -5,6 +5,8 @@ export const routing = defineRouting({
   locales: AVAILABLE_LOCALES as [string, ...string[]],
   defaultLocale: FALLBACK_LOCALE,
   localePrefix: 'always',
+  // hreflang tek kaynaktan gelir: sayfa metadata'sı ve sitemap. Ara katman kısa adı çevirmeden yanlış adres yazar.
+  alternateLinks: false,
   pathnames: {
     '/': '/',
     '/about': {

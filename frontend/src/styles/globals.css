@@ -166,6 +166,14 @@ body {
   font-weight: 600;
 }
 
+/* Telefonda uzun kelimeli başlık ekran dışına taşmaz */
+@media (max-width: 639px) {
+  .section-title-et {
+    font-size: clamp(1.75rem, 9vw, 2.5rem);
+    overflow-wrap: break-word;
+  }
+}
+
 /* Yarım sütundaki başlık dar masaüstünde uzun kelimeyi sütun dışına taşırmaz */
 @media (min-width: 1024px) and (max-width: 1279px) {
   #about .section-title-et { font-size: 2.75rem; }
@@ -207,6 +215,10 @@ body {
   margin-bottom: 2rem;
   text-transform: uppercase;
   font-weight: 700;
+}
+
+@media (max-width: 639px) {
+  .hero h1 { font-size: clamp(2rem, 10.5vw, 3rem); }
 }
 
 /* Sag tarafta urun mozaigi varken baslik yarim kolona sigmali */
@@ -389,15 +401,71 @@ button.btn-fill {
 }
 
 /* --- REVEAL ANIMATIONS --- */
-.reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 1s var(--motion-ease-out), transform 1s var(--motion-ease-out);
+/* Betik çalışmazsa içerik görünür kalır. */
+@media (scripting: enabled) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s var(--motion-ease-out), transform 1s var(--motion-ease-out);
+  }
 }
 
-.reveal-visible {
+.reveal.reveal-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* --- REFERANS KARTLARI --- */
+.reference-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 2rem;
+  background: var(--color-bg);
+  border-left: 2px solid transparent;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.reference-card:hover {
+  background: var(--color-bg-panel);
+  border-color: var(--color-accent);
+}
+
+.reference-logo {
+  display: flex;
+  align-items: center;
+  width: 8rem;
+  height: 4rem;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+
+.reference-logo img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: left;
+}
+
+.reference-logo span {
+  color: var(--color-accent);
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.reference-card h2 {
+  margin-bottom: 0.5rem;
+  color: var(--color-text-primary);
+  font-family: var(--font-display), sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.reference-card p {
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.6;
 }
 
 /* --- MARQUEE --- */
@@ -524,6 +592,29 @@ button.btn-fill {
   padding: 0.15em 0.4em;
   border-radius: 4px;
   font-size: 0.9em;
+}
+
+.prose-themed .table-scroll {
+  overflow-x: auto;
+}
+
+.prose-themed table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.prose-themed th,
+.prose-themed td {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose-themed th {
+  color: var(--color-text-primary);
+  font-weight: 600;
 }
 
 .prose-themed blockquote {

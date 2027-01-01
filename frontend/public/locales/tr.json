@@ -12,7 +12,7 @@
     "catalogCta": "Katalog"
   },
   "footer": {
-    "description": "Ensotek, {{experience_years}} yılı aşkın deneyimiyle açık devre, kapalı devre ve evaporatif soğutma kulesi sistemleri üreten, Türkiye'nin en büyük soğutma kulesi üreticisidir.",
+    "description": "Ensotek, {{founded_year}} yılından bu yana açık ve kapalı tip su soğutma kuleleri üretir. Merkez ofis İstanbul, fabrika Ankara.",
     "products": "Ürünler",
     "company": "Kurumsal",
     "gallery": "Galeri",
@@ -26,19 +26,19 @@
     "rights": "Tüm hakları saklıdır.",
     "certification": "ISO 9001:2015 Sertifikalı",
     "product": {
-      "counterflow": "Counterflow Soğutma Kulesi",
-      "crossflow": "Crossflow Soğutma Kulesi",
-      "closedCircuit": "Kapalı Devre Soğutma Kulesi",
-      "industrialFan": "Endüstriyel Fan Sistemleri"
+      "singleCell": "Açık Tip Kule – CTP",
+      "doubleCell": "İki Hücreli Kule – DCTP",
+      "tripleCell": "Üç Hücreli Kule – TCTP",
+      "closedCircuit": "Kapalı Tip Kule – CC CTP"
     }
   },
   "home": {
     "hero": {
-      "badge": "Endüstriyel Soğutma Çözümleri",
-      "line1": "Endüstriyel",
-      "line2": "Soğutma",
-      "line3": "Sistemleri",
-      "subtitle": "Açık devre, kapalı devre ve evaporatif soğutma sistemlerinde {{experience_years}}+ yıllık uzmanlık. Türkiye'nin en büyük soğutma kulesi üretim tesisi. ISO 9001 sertifikalı.",
+      "badge": "Ankara’da üretim",
+      "line1": "Su",
+      "line2": "Soğutma Kulesi",
+      "line3": "Üreticisi",
+      "subtitle": "CTP gövdeli açık ve kapalı tip su soğutma kuleleri. Açık tip serilerde 35/30/25 °C koşulunda 18 – 2.080 m³/h debi. {{experience_years}} yıllık deneyimle tasarım, üretim, montaj ve yedek parça.",
       "cta1": "Ürünleri İncele",
       "cta2": "Teklif Al",
       "stat": {
@@ -51,21 +51,21 @@
       "showcaseChips": "Ürün grupları"
     },
     "marquee": {
-      "item1": "Counterflow Soğutma Kuleleri",
-      "item2": "Crossflow Soğutma Kuleleri",
-      "item3": "Kapalı Devre Sistemler",
-      "item4": "FRP Kule Yapıları",
-      "item5": "Endüstriyel Fan Sistemleri",
-      "item6": "Legionella Kontrol",
-      "item7": "HVAC Entegrasyonu",
+      "item1": "Açık Tip Soğutma Kuleleri",
+      "item2": "Kapalı Tip Soğutma Kuleleri",
+      "item3": "CTP Gövde",
+      "item4": "Dolgu ve Damla Tutucu",
+      "item5": "Aksiyal Fan",
+      "item6": "Nozul ve Su Dağıtımı",
+      "item7": "Montaj",
       "item8": "Servis ve Bakım"
     },
     "about": {
       "label": "Hakkımızda",
       "title": "{{experience_years}} Yıllık Endüstriyel Deneyim",
-      "description": "Ensotek, {{founded_year}} yılından bu yana üretim yapan ISO 9001 belgeli bir üretici olarak 5.000'den fazla soğutma kulesi kurulumu tamamlamış, Türkiye'nin en büyük soğutma kulesi üretim tesisini işletmektedir.",
+      "description": "Ensotek, {{founded_year}} yılından bu yana CTP gövdeli açık ve kapalı tip su soğutma kuleleri üretir. Merkez ofisi İstanbul’da, fabrikası Ankara’dadır.",
       "feature1": "ISO 9001:2015 kalite yönetim sistemi sertifikasyonu",
-      "feature2": "İstanbul ofisi ve Ankara fabrikasıyla tam entegre üretim kapasitesi",
+      "feature2": "İstanbul’da merkez ofis, Ankara’da fabrika",
       "feature3": "40+ ülkede proje deneyimi ve teknik destek",
       "feature4": "7/24 servis ve bakım hizmetleri",
       "isoCert": "Sertifikalı"
@@ -73,18 +73,18 @@
     "howItWorks": {
       "label": "Nasıl Çalışır",
       "title": "Soğutma Süreci",
-      "subtitle": "Endüstriyel soğutma kulelerinin çalışma prensibini 4 adımda anlayın.",
+      "subtitle": "Açık tip soğutma kulesinin çalışması dört adımda. Kapalı tipte su serpantinin içinde kalır.",
       "step1": {
         "title": "Sıcak Su Girişi",
         "description": "Sistemden dönen sıcak su, kuleye üst kısımdan veya yan girişten beslenir."
       },
       "step2": {
         "title": "Hava ile Temas",
-        "description": "Su, dolgu ortamından geçerken hava ile karşı akış veya çapraz akış prensibinde temas eder."
+        "description": "Su, dolgudan aşağı inerken fanın çektiği havayla temas eder."
       },
       "step3": {
-        "title": "Evaporatif Soğutma",
-        "description": "Suyun küçük bir kısmı buharlaşarak büyük ısı enerjisini atmosfere taşır."
+        "title": "Buharlaşma",
+        "description": "Suyun küçük bir bölümü buharlaşır ve ısıyı havaya taşır."
       },
       "step4": {
         "title": "Soğutulmuş Su",
@@ -94,57 +94,57 @@
     "towerTypes": {
       "label": "Kule Tipleri",
       "title": "Soğutma Kulesi Çeşitleri",
-      "subtitle": "Ensotek ürün yapısına uygun açık tip ve kapalı tip soğutma kulesi çözümleri ile temel çalışma prensipleri.",
+      "subtitle": "Üç açık tip seri ve serpantinli kapalı tip kuleler. Debi değerleri 35/30/25 °C koşulu içindir.",
       "type": {
         "tag": "Seri",
-        "openCircuit": {
-          "title": "Açık Tip Soğutma Kulesi",
-          "description": "Suyun bir kısmını buharlaştırarak ısıyı atmosfere atan klasik evaporatif soğutma çözümüdür. Ensotek'te karşı akış ve çapraz akış prensiplerinde uygulanır."
+        "singleCell": {
+          "title": "Açık Tip, Tek Hücreli",
+          "description": "Saatte 18 – 700 m³ su. Tek fanlı CTP serisi, debi ihtiyacı orta ve düşük tesisler içindir."
+        },
+        "doubleCell": {
+          "title": "Açık Tip, İki Hücreli",
+          "description": "Saatte 100 – 1.400 m³ su. Yük azaldığında fanlardan biri durdurulabilir."
+        },
+        "tripleCell": {
+          "title": "Açık Tip, Üç Hücreli",
+          "description": "Saatte 140 – 2.080 m³ su. Büyük tesislerin ortak soğutma suyu hattı içindir."
         },
         "closedCircuit": {
-          "title": "Kapalı Tip Soğutma Kulesi",
-          "description": "Proses akışkanı kapalı devrede serpantin içinde dolaşır; dış ortamla doğrudan temas etmez. Su kalitesinin korunması gereken uygulamalar için uygundur."
-        },
-        "counterflow": {
-          "title": "Counterflow (Karşı Akış)",
-          "description": "Açık tip kulelerde su yukarıdan aşağı, hava aşağıdan yukarı hareket eder. Kompakt yapı ve yüksek termal verimlilik sunar."
-        },
-        "crossflow": {
-          "title": "Crossflow (Çapraz Akış)",
-          "description": "Açık tip kulelerde su dikey, hava yatay yönde ilerler. Bakım erişimi kolaydır ve geniş hava giriş alanı sağlar."
+          "title": "Kapalı Tip",
+          "description": "Su serpantinin içinde dolaşır ve havaya temas etmez. Temiz kalması gereken proses suyu içindir."
         }
       }
     },
     "products": {
       "label": "Ürünlerimiz",
-      "title": "Soğutma Kulesi Sistemleri",
-      "subtitle": "Endüstriyel ihtiyaçlarınıza özel, yüksek performanslı soğutma çözümleri.",
+      "title": "Su Soğutma Kuleleri",
+      "subtitle": "Açık ve kapalı tip kule serileri ile yedek parçalar.",
       "seeAll": "Tüm Ürünler",
       "details": "Detaylar",
       "fallback": {
         "counterflow": {
-          "title": "Counterflow Serisi",
-          "description": "FRP gövde, yüksek verimli dolgu, bakımı kolay modüler yapı."
+          "title": "Açık Tip Kuleler",
+          "description": "CTP gövdeli, tek, iki ve üç hücreli seriler."
         },
         "crossflow": {
-          "title": "Crossflow Serisi",
-          "description": "Geniş hava giriş alanı, düşük fan gücü, uzun ömürlü malzeme."
+          "title": "Yedek Parçalar",
+          "description": "Fan, dolgu, nozul ve damla tutucu."
         },
         "closedCircuit": {
-          "title": "Kapalı Devre Serisi",
-          "description": "Proses suyunu dışarıdan yalıtır, kirlilik önlenir, uzun ekipman ömrü."
+          "title": "Kapalı Tip Kuleler",
+          "description": "Proses suyu serpantin içinde kalır ve havaya temas etmez."
         }
       }
     },
     "techSpecs": {
       "label": "Teknik Özellikler",
       "title": "Karşılaştırma Tablosu",
-      "subtitle": "Ensotek ürün yapısına ve genel çalışma prensiplerine göre hazırlanmış karşılaştırma özeti.",
+      "subtitle": "Karşı ve çapraz akış, havanın kuleye giriş yönüdür. İlk iki sütun açık tip kuleler, üçüncü sütun serpantinli kapalı tip içindir.",
       "col": {
         "parameter": "Parametre",
-        "counterflow": "Counterflow",
-        "crossflow": "Crossflow",
-        "closedCircuit": "Kapalı Devre"
+        "counterflow": "Açık Tip, Karşı Akışlı",
+        "crossflow": "Açık Tip, Çapraz Akışlı",
+        "closedCircuit": "Kapalı Tip"
       },
       "row1": {
         "param": "Akış Prensibi",
@@ -154,8 +154,8 @@
       },
       "row2": {
         "param": "Ürün Tipi",
-        "counterflow": "Açık tip evaporatif kule",
-        "crossflow": "Açık tip evaporatif kule",
+        "counterflow": "Açık tip soğutma kulesi",
+        "crossflow": "Açık tip soğutma kulesi",
         "closedCircuit": "Kapalı tip soğutma kulesi"
       },
       "row3": {
@@ -189,16 +189,16 @@
       "subtitle": "Geniş endüstriyel yelpazede soğutma çözümleri sunuyoruz.",
       "industry": {
         "hvac": {
-          "title": "HVAC & Klima",
+          "title": "İklimlendirme",
           "description": "Bina ve tesis iklimlendirme sistemleri"
         },
         "power": {
           "title": "Enerji Santralleri",
-          "description": "Termik ve nükleer santral soğutması"
+          "description": "Enerji üretim ve kojenerasyon tesisleri"
         },
         "petrochemical": {
           "title": "Petrokimya",
-          "description": "Rafinery ve kimyasal işleme tesisleri"
+          "description": "Rafineri ve kimyasal işleme tesisleri"
         },
         "food": {
           "title": "Gıda & İçecek",
@@ -206,7 +206,7 @@
         },
         "pharma": {
           "title": "İlaç & Sağlık",
-          "description": "GMP uyumlu hassas soğutma sistemleri"
+          "description": "Hassas proses soğutması"
         },
         "steel": {
           "title": "Metal & Çelik",
@@ -243,8 +243,8 @@
         "description": "Her projeye özel mühendislik hesabı ve tasarım."
       },
       "advantage5": {
-        "title": "FRP Teknolojisi",
-        "description": "Cam elyaf takviyeli polyester ile uzun ömürlü, korozyona dayanıklı yapı."
+        "title": "CTP Gövde",
+        "description": "Cam elyaf takviyeli polyester gövde paslanmaz ve boya istemez."
       },
       "advantage6": {
         "title": "Enerji Verimliliği",
@@ -252,7 +252,7 @@
       }
     },
     "globalReach": {
-      "label": "Global Erişim",
+      "label": "Uluslararası Projeler",
       "title": "Dünya Genelinde Projeler",
       "countriesServed": "Ülkede Proje",
       "stat": {
@@ -314,37 +314,37 @@
       "title": "Sık Sorulan Sorular",
       "faq1": {
         "question": "Legionella riski nasıl yönetilir?",
-        "answer": "Soğutma kulelerinde biyosid dozajlama, düzenli bakım ve su analizi ile Legionella riski minimize edilir. Ensotek, TSE ve REHVA standartlarına uygun bakım programları sunar."
+        "answer": "Su şartlandırma, düzenli temizlik, damla tutucu kontrolü ve laboratuvar analizi birlikte yürütülür; sonuçlar kayıt altına alınır."
       },
       "faq2": {
         "question": "Projem için hangi kule tipi uygundur?",
-        "answer": "Kapasite, mevcut alan, su kalitesi ve bütçe gereksinimlerine göre ücretsiz teknik danışmanlık hizmeti sunuyoruz. Uzman ekibimiz en uygun çözümü belirler."
+        "answer": "Suyun havaya temas etmesi sorun değilse açık tip kule seçilir. Suyun temiz kalması gerekiyorsa kapalı tip kule uygundur."
       },
       "faq3": {
-        "question": "FRP gövdenin avantajları nelerdir?",
-        "answer": "Cam elyaf takviyeli polyester (FRP) korozyona dayanıklı, hafif ve uzun ömürlüdür. Metal gövdelere göre daha uzun kullanım ömrü sunar."
+        "question": "CTP gövdenin avantajları nelerdir?",
+        "answer": "Cam elyaf takviyeli polyester (CTP) paslanmaz, boya istemez ve çelikten hafiftir."
       },
       "faq4": {
         "question": "Kapasite hesabı nasıl yapılır?",
-        "answer": "Soğutma kapasitesi; proses yükü, giriş/çıkış sıcaklıkları ve yaklaşma değerine göre termodinamik hesapla belirlenir. Ücretsiz hesaplama için ekibimizle iletişime geçin."
+        "answer": "Debi (m³/h) × 1.000 × sıcaklık farkı (°C), ısı yükünü kcal/h olarak verir. Model seçiminde ildeki yaş termometre değeri de kullanılır."
       },
       "faq5": {
         "question": "Bakım sıklığı ne olmalıdır?",
-        "answer": "Mevsimlik bakım ve yılda 1-2 tam bakım önerilir. Kritik tesislerde sürekli izleme sistemleri kurulabilir."
+        "answer": "Lejyoner yönetmeliği kapsamındaki tesislerde üç ayda bir işletme bakımı ve yılda en az iki kez mekanik temizlik istenir. Diğer tesislerde aralık su kalitesine göre belirlenir."
       }
     }
   },
   "products": {
     "label": "Ürün Kataloğu",
-    "title": "Soğutma Kulesi Sistemleri",
-    "subtitle": "Tüm endüstriyel soğutma kulesi modellerimizi keşfedin.",
+    "title": "Su Soğutma Kuleleri",
+    "subtitle": "Açık ve kapalı tip su soğutma kulesi serilerini karşılaştırın. Her serinin teknik değerleri kendi sayfasındadır.",
     "details": "Detaylar",
     "empty": "Henüz ürün eklenmemiş.",
     "backToList": "Tüm Ürünler",
     "detailLabel": "Ürün Detayı",
     "sparePartsLabel": "Yedek Parçalar",
-    "sparePartsTitle": "Yedek Parça Kataloğu",
-    "sparePartsSubtitle": "Soğutma kulesi sistemleri için orijinal yedek parçalar."
+    "sparePartsTitle": "Soğutma Kulesi Yedek Parçaları",
+    "sparePartsSubtitle": "Fan, dolgu, nozul, damla tutucu ve diğer kule parçaları."
   },
   "gallery": {
     "label": "Galeri",
@@ -420,32 +420,32 @@
   },
   "seo": {
     "home": {
-      "title": "Ensotek — Endüstriyel Soğutma Kulesi Sistemleri",
-      "description": "Counterflow, crossflow ve kapalı devre soğutma kulesi sistemleri. ISO 9001 sertifikalı, {{experience_years}}+ yıl deneyim, 40+ ülke."
+      "title": "Su Soğutma Kulesi Üreticisi | Ensotek",
+      "description": "Ensotek, CTP gövdeli açık ve kapalı tip su soğutma kulelerini Ankara’daki fabrikasında üretir. Modeller, kapasite hesabı, yedek parça ve teklif."
     },
     "products": {
-      "title": "Soğutma Kulesi Ürünleri — Ensotek",
-      "description": "Ensotek soğutma kulesi ürün kataloğu. Counterflow, crossflow ve kapalı devre modelleri."
+      "title": "Su Soğutma Kulesi Modelleri ve Yedek Parçaları",
+      "description": "Açık tip CTP, DCTP, TCTP ve kapalı tip CC CTP su soğutma kuleleri ile teknik değerleri; fan, dolgu, nozul ve diğer yedek parçalar."
     },
     "gallery": {
-      "title": "Proje Galerisi — Ensotek",
-      "description": "Ensotek tamamlanan projeler ve kurulum galerileri."
+      "title": "Soğutma Kulesi Fotoğrafları",
+      "description": "Ensotek açık ve kapalı tip su soğutma kulelerinin saha kurulum fotoğrafları, kule modelleri ve yedek parça görselleri."
     },
     "references": {
-      "title": "Referanslar — Ensotek",
-      "description": "Ensotek müşteri referansları ve tamamlanan projeler."
+      "title": "Soğutma Kulesi Referansları",
+      "description": "Ensotek su soğutma kulesi kullanan kurum ve firmalar: enerji, gıda, metal, otomotiv ve diğer sektörlerden müşteri listesi."
     },
     "blog": {
-      "title": "Bilgi Bankası — Ensotek",
-      "description": "Soğutma kulesi seçimi, Legionella önleme, CTP/FRP gövde ve endüstriyel bakım rehberleri."
+      "title": "Soğutma Kulesi Rehberleri",
+      "description": "Soğutma kulesi seçimi, fiyatı belirleyen etkenler, CTP gövde, Legionella önlemi, çalışma prensibi ve illere göre yaş termometre değerleri."
     },
     "contact": {
       "title": "İletişim — Ensotek",
-      "description": "Soğutma kulesi projeleriniz için Ensotek ile iletişime geçin."
+      "description": "Ensotek İstanbul merkez ofisi ve Ankara fabrikasının telefon, e-posta ve adresleri. Su soğutma kulesi projeniz için iletişim formu."
     },
     "offer": {
-      "title": "Teklif Al — Ensotek",
-      "description": "Endüstriyel soğutma kulesi projeleriniz için Ensotek mühendislik ekibinden teklif alın."
+      "title": "Soğutma Kulesi Teklifi Alın",
+      "description": "Su debisi, giriş ve çıkış sıcaklığı ve il bilgisini gönderin; tesisinize uygun su soğutma kulesi için teklif alın."
     }
   }
 }

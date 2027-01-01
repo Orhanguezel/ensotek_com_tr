@@ -29,7 +29,7 @@ export function Reveal({ children, className = '', delay = 0 }: RevealProps) {
         setVisible(true);
         observer.disconnect();
       },
-      { threshold: 0.18, rootMargin: '0px 0px -8% 0px' },
+      { threshold: 0, rootMargin: '0px 0px -8% 0px' },
     );
 
     observer.observe(node);

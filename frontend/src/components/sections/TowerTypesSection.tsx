@@ -3,10 +3,10 @@ import { Reveal } from '@/components/motion/Reveal';
 import { SectionHeader } from '@/components/patterns/SectionHeader';
 
 const TYPES = [
-  { key: 'openCircuit', code: 'OT' },
-  { key: 'closedCircuit', code: 'KT' },
-  { key: 'counterflow', code: 'CF' },
-  { key: 'crossflow', code: 'XF' },
+  { key: 'singleCell', code: 'CTP' },
+  { key: 'doubleCell', code: 'DCTP' },
+  { key: 'tripleCell', code: 'TCTP' },
+  { key: 'closedCircuit', code: 'CC' },
 ];
 
 export function TowerTypesSection() {

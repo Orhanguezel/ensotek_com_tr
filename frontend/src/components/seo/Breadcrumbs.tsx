@@ -1,40 +1,23 @@
 import type { ComponentProps } from 'react';
 import { Link } from '@/i18n/navigation';
-import { SITE_URL } from '@/lib/utils';
+import { publicUrl } from '@/lib/public-seo';
 
 type BreadcrumbItem = {
   label: string;
   href?: ComponentProps<typeof Link>['href'];
 };
 
-function toAbsoluteUrl(href: NonNullable<BreadcrumbItem['href']>): string {
+function toAbsoluteUrl(href: NonNullable<BreadcrumbItem['href']>, locale: string): string {
   if (typeof href === 'string') {
     if (/^https?:\/\//i.test(href)) return href;
-    return `${SITE_URL}${href.startsWith('/') ? '' : '/'}${href}`;
+    return publicUrl(locale, href);
   }
 
-  const pathname = href.pathname;
-  const slug = 'params' in href && href.params && 'slug' in href.params ? href.params.slug : undefined;
-
-  switch (pathname) {
-    case '/':
-    case '/blog':
-    case '/contact':
-    case '/gallery':
-    case '/products':
-    case '/references':
-    case '/hesap-makinesi':
-      return `${SITE_URL}${pathname === '/' ? '' : pathname}`;
-    case '/blog/[slug]':
-    case '/gallery/[slug]':
-    case '/products/[slug]':
-      return slug ? `${SITE_URL}${pathname.replace('[slug]', String(slug))}` : SITE_URL;
-    default:
-      return SITE_URL;
-  }
+  const slug = 'params' in href && href.params && 'slug' in href.params ? String(href.params.slug) : '';
+  return publicUrl(locale, String(href.pathname).replace('[slug]', encodeURIComponent(slug)));
 }
 
-export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
+export function Breadcrumbs({ items, locale }: { items: BreadcrumbItem[]; locale: string }) {
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -42,7 +25,7 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
       '@type': 'ListItem',
       position: index + 1,
       name: item.label,
-      item: item.href ? toAbsoluteUrl(item.href) : SITE_URL,
+      ...(item.href ? { item: toAbsoluteUrl(item.href, locale) } : {}),
     })),
   };
 
@@ -59,7 +42,7 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
             return (
               <li key={`${item.label}-${index}`} className="flex items-center gap-2">
                 {item.href && !isLast ? (
-                  <Link href={item.href} className="hover:text-(--cyan) transition-colors">
+                  <Link href={item.href} locale={locale} className="hover:text-(--cyan) transition-colors">
                     {item.label}
                   </Link>
                 ) : (

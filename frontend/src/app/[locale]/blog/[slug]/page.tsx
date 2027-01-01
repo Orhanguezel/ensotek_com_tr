@@ -11,8 +11,8 @@ import { ArrowLeft } from 'lucide-react';
 import type { BlogPost } from '@/lib/api';
 import { SectionHeader } from '@/components/patterns/SectionHeader';
 import { Reveal } from '@/components/motion/Reveal';
+import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { ProductGallery } from '@/components/products/ProductGallery';
-import { fallbackBlogPost } from '@/data/blog-posts';
 
 function parseImages(images: BlogPost['images']): string[] {
   if (!images) return [];
@@ -25,21 +25,19 @@ function parseImages(images: BlogPost['images']): string[] {
   }
 }
 
+/** Kayıt yoksa null; API arızasında hata verir ki geçici kesinti sayfayı arama dizininden düşürmesin. */
 async function fetchBlogPost(slug: string, locale: string): Promise<BlogPost | null> {
-  try {
-    const res = await fetch(
-      `${API_BASE_URL}/custom-pages/by-slug/${encodeURIComponent(slug)}?locale=${locale}`,
-      { cache: 'no-store' },
-    );
-    if (!res.ok) return locale === 'tr' ? fallbackBlogPost(slug) : null;
-    const post = (await res.json()) as BlogPost;
-    if (post.module_key !== 'blog') return locale === 'tr' ? fallbackBlogPost(slug) : null;
-    // Backend cevirisi olmayan yaziyi TR icerigiyle doner; farkli dildeki icerik bu adreste gosterilmez.
-    if (post.locale && post.locale !== locale) return { ...post, localeMismatch: true } as BlogPost & { localeMismatch: true };
-    return post;
-  } catch {
-    return locale === 'tr' ? fallbackBlogPost(slug) : null;
-  }
+  const res = await fetch(
+    `${API_BASE_URL}/custom-pages/by-slug/${encodeURIComponent(slug)}?locale=${locale}`,
+    { cache: 'no-store' },
+  );
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`Blog API: ${res.status}`);
+  const post = (await res.json()) as BlogPost;
+  if (post.module_key !== 'blog') return null;
+  // Backend cevirisi olmayan yaziyi TR icerigiyle doner; farkli dildeki icerik bu adreste gosterilmez.
+  if (post.locale && post.locale !== locale) return { ...post, localeMismatch: true } as BlogPost & { localeMismatch: true };
+  return post;
 }
 
 function htmlFromContent(content?: string | null): string {
@@ -127,6 +125,14 @@ export default async function BlogDetailPage({
       />
       <div className="section-py">
         <article className="mx-auto max-w-7xl px-6 lg:px-8">
+          <Breadcrumbs
+            locale={locale}
+            items={[
+              { label: locale === 'tr' ? 'Ana Sayfa' : 'Home', href: '/' },
+              { label: t('backToList'), href: '/blog' },
+              { label: post.title, href: { pathname: '/blog/[slug]', params: { slug } } },
+            ]}
+          />
           <Reveal>
             <Link
               href="/blog"
@@ -168,8 +174,7 @@ export default async function BlogDetailPage({
           )}
         </article>
       </div>
-      {['cooling-tower-selection-guide', 'sogutma-kulesi-secim-rehberi'].includes(slug) && <RelatedPages topic="guide" locale={locale} />}
-      {['required-data-for-cooling-tower-selection', 'kule-secimi-icin-gerekli-bilgiler'].includes(slug) && <RelatedPages topic="data" locale={locale} />}
+      <RelatedPages topic={['required-data-for-cooling-tower-selection', 'kule-secimi-icin-gerekli-bilgiler'].includes(slug) ? 'data' : 'guide'} locale={locale} />
     </div>
   );
 }

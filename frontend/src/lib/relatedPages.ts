@@ -1,4 +1,4 @@
-type Topic = 'products' | 'guide' | 'data' | 'references' | 'calculator' | 'contact' | 'gallery';
+type Topic = 'tower' | 'part' | 'products' | 'guide' | 'data' | 'references' | 'calculator' | 'contact' | 'gallery';
 
 export function relatedPages(topic: Topic, locale: string) {
   const en = locale === 'en';
@@ -9,9 +9,13 @@ export function relatedPages(topic: Topic, locale: string) {
   const references = { path: '/references', label: en ? 'Customer references' : 'Müşteri referansları' } as const;
   const contact = { path: '/contact', label: en ? 'Contact the technical team' : 'Teknik ekiple iletişime geçin' } as const;
   const products = { path: '/products', label: en ? 'Compare tower models' : 'Kule modellerini karşılaştırın' } as const;
+  const basics = { path: '/blog/[slug]', slug: en ? 'what-is-a-cooling-tower-types-and-how-it-works' : 'su-sogutma-kulesi-temelleri', label: en ? 'How cooling towers work' : 'Su soğutma kulesi nasıl çalışır?' } as const;
+  const features = { path: '/blog/[slug]', slug: en ? 'features-of-ensotek-cooling-towers' : 'ensotek-sogutma-kulelerinin-ozellikleri', label: en ? 'Materials and fill options' : 'Malzeme ve dolgu seçenekleri' } as const;
   return {
     products: [open, calculator, data],
-    guide: [data, calculator],
+    tower: [calculator, data, basics, projects],
+    part: [features, products, contact],
+    guide: [data, calculator, products],
     data: [calculator, contact],
     calculator: [data, products],
     references: [projects, open, contact],

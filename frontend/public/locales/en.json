@@ -12,7 +12,7 @@
     "catalogCta": "Catalog"
   },
   "footer": {
-    "description": "Ensotek has been manufacturing open circuit, closed circuit and evaporative cooling tower systems for over {{experience_years}} years. Turkey's largest cooling tower manufacturer.",
+    "description": "Ensotek has manufactured open and closed circuit cooling towers since {{founded_year}}. Head office in Istanbul, factory in Ankara.",
     "products": "Products",
     "company": "Company",
     "gallery": "Gallery",
@@ -26,19 +26,19 @@
     "rights": "All rights reserved.",
     "certification": "ISO 9001:2015 Certified",
     "product": {
-      "counterflow": "Counterflow Cooling Tower",
-      "crossflow": "Crossflow Cooling Tower",
-      "closedCircuit": "Closed Circuit Cooling Tower",
-      "industrialFan": "Industrial Fan Systems"
+      "singleCell": "Open Circuit Tower – CTP",
+      "doubleCell": "Double Cell Tower – DCTP",
+      "tripleCell": "Triple Cell Tower – TCTP",
+      "closedCircuit": "Closed Circuit Tower – CC CTP"
     }
   },
   "home": {
     "hero": {
-      "badge": "Industrial Cooling Solutions",
-      "line1": "Industrial",
-      "line2": "Cooling",
-      "line3": "Systems",
-      "subtitle": "{{experience_years}}+ years of expertise in open circuit, closed circuit and evaporative cooling systems. Turkey's largest cooling tower production facility. ISO 9001 certified.",
+      "badge": "Made in Ankara",
+      "line1": "Water",
+      "line2": "Cooling Tower",
+      "line3": "Manufacturer",
+      "subtitle": "Open and closed circuit cooling towers with FRP bodies. Open circuit series cover 18 – 2,080 m³/h at 35/30/25 °C. Design, manufacturing, installation and spare parts with {{experience_years}} years of experience.",
       "cta1": "Explore Products",
       "cta2": "Get a Quote",
       "stat": {
@@ -51,21 +51,21 @@
       "showcaseChips": "Product groups"
     },
     "marquee": {
-      "item1": "Counterflow Cooling Towers",
-      "item2": "Crossflow Cooling Towers",
-      "item3": "Closed Circuit Systems",
-      "item4": "FRP Tower Structures",
-      "item5": "Industrial Fan Systems",
-      "item6": "Legionella Control",
-      "item7": "HVAC Integration",
+      "item1": "Open Circuit Cooling Towers",
+      "item2": "Closed Circuit Cooling Towers",
+      "item3": "FRP Bodies",
+      "item4": "Fill and Drift Eliminators",
+      "item5": "Axial Fans",
+      "item6": "Nozzles and Water Distribution",
+      "item7": "Installation",
       "item8": "Service & Maintenance"
     },
     "about": {
       "label": "About Us",
-      "title": "{{experience_years}} Years of Industrial Excellence",
-      "description": "Ensotek is an ISO 9001 certified manufacturer established in {{founded_year}} and has completed over 5,000 cooling tower installations. Operating Turkey's largest cooling tower production facility with offices in Istanbul and a factory in Ankara.",
+      "title": "{{experience_years}} Years of Experience",
+      "description": "Ensotek has manufactured open and closed circuit FRP cooling towers since {{founded_year}}. The head office is in Istanbul and the factory is in Ankara.",
       "feature1": "ISO 9001:2015 quality management system certification",
-      "feature2": "Fully integrated production capacity with Istanbul office and Ankara factory",
+      "feature2": "Head office in Istanbul, factory in Ankara",
       "feature3": "Project experience and technical support in 40+ countries",
       "feature4": "24/7 service and maintenance support",
       "isoCert": "Certified"
@@ -73,14 +73,14 @@
     "howItWorks": {
       "label": "How It Works",
       "title": "The Cooling Process",
-      "subtitle": "Understand the working principle of industrial cooling towers in 4 steps.",
+      "subtitle": "How an open circuit tower works in four steps. In a closed circuit tower the water stays inside the coil.",
       "step1": {
         "title": "Hot Water Inlet",
         "description": "Hot water returning from the system is fed into the tower from the top or side inlet."
       },
       "step2": {
         "title": "Air Contact",
-        "description": "Water contacts air in counterflow or crossflow principle as it passes through the fill media."
+        "description": "Water meets the air drawn by the fan as it falls through the fill."
       },
       "step3": {
         "title": "Evaporative Cooling",
@@ -94,41 +94,41 @@
     "towerTypes": {
       "label": "Tower Types",
       "title": "Cooling Tower Types",
-      "subtitle": "Open-circuit and closed-circuit cooling tower solutions aligned with Ensotek's product structure and core operating principles.",
+      "subtitle": "Three open circuit series and closed circuit towers with a coil. Flow rates apply at 35/30/25 °C.",
       "type": {
         "tag": "Series",
-        "openCircuit": {
-          "title": "Open Circuit Cooling Tower",
-          "description": "A classic evaporative cooling solution that rejects heat by evaporating a portion of the water. At Ensotek, these systems are offered in counterflow and crossflow configurations."
+        "singleCell": {
+          "title": "Open Circuit, Single Cell",
+          "description": "18 – 700 m³/h. The single fan CTP series suits low and medium flow requirements."
+        },
+        "doubleCell": {
+          "title": "Open Circuit, Double Cell",
+          "description": "100 – 1,400 m³/h. One fan can be stopped when the load drops."
+        },
+        "tripleCell": {
+          "title": "Open Circuit, Triple Cell",
+          "description": "140 – 2,080 m³/h. For the central cooling water line of large plants."
         },
         "closedCircuit": {
-          "title": "Closed Circuit Cooling Tower",
-          "description": "The process fluid circulates in a closed-loop coil and does not directly contact the outside environment. Ideal where fluid cleanliness must be preserved."
-        },
-        "counterflow": {
-          "title": "Counterflow",
-          "description": "In open-circuit towers, water flows downward while air moves upward. It offers a compact footprint and high thermal efficiency."
-        },
-        "crossflow": {
-          "title": "Crossflow",
-          "description": "In open-circuit towers, water flows vertically while air moves horizontally. It provides easier maintenance access and a broad air intake area."
+          "title": "Closed Circuit",
+          "description": "Water stays inside the coil and never touches the air. For process water that must stay clean."
         }
       }
     },
     "products": {
       "label": "Our Products",
-      "title": "Cooling Tower Systems",
-      "subtitle": "High-performance cooling solutions tailored to your industrial needs.",
+      "title": "Water Cooling Towers",
+      "subtitle": "Open and closed circuit series and spare parts.",
       "seeAll": "All Products",
       "details": "Details",
       "fallback": {
         "counterflow": {
-          "title": "Counterflow Series",
-          "description": "FRP body, high-efficiency fill, easy-to-maintain modular structure."
+          "title": "Open Circuit Towers",
+          "description": "Single, double and triple cell series with FRP bodies."
         },
         "crossflow": {
-          "title": "Crossflow Series",
-          "description": "Wide air intake area, low fan power, long-lasting materials."
+          "title": "Spare Parts",
+          "description": "Fans, fill, nozzles and drift eliminators."
         },
         "closedCircuit": {
           "title": "Closed Circuit Series",
@@ -139,11 +139,11 @@
     "techSpecs": {
       "label": "Technical Specs",
       "title": "Comparison Table",
-      "subtitle": "A comparison summary based on Ensotek's product structure and general operating principles.",
+      "subtitle": "Counterflow and crossflow describe the direction of the air. The first two columns are open circuit towers, the third is the closed circuit type with a coil.",
       "col": {
         "parameter": "Parameter",
-        "counterflow": "Counterflow",
-        "crossflow": "Crossflow",
+        "counterflow": "Open, Counterflow",
+        "crossflow": "Open, Crossflow",
         "closedCircuit": "Closed Circuit"
       },
       "row1": {
@@ -154,8 +154,8 @@
       },
       "row2": {
         "param": "Product Type",
-        "counterflow": "Open-circuit evaporative tower",
-        "crossflow": "Open-circuit evaporative tower",
+        "counterflow": "Open-circuit cooling tower",
+        "crossflow": "Open-circuit cooling tower",
         "closedCircuit": "Closed-circuit cooling tower"
       },
       "row3": {
@@ -194,7 +194,7 @@
         },
         "power": {
           "title": "Power Plants",
-          "description": "Thermal and nuclear power plant cooling"
+          "description": "Power generation and cogeneration plants"
         },
         "petrochemical": {
           "title": "Petrochemical",
@@ -206,7 +206,7 @@
         },
         "pharma": {
           "title": "Pharma & Healthcare",
-          "description": "GMP-compliant precision cooling systems"
+          "description": "Precision process cooling"
         },
         "steel": {
           "title": "Metal & Steel",
@@ -243,8 +243,8 @@
         "description": "Individual engineering calculations and design for each project."
       },
       "advantage5": {
-        "title": "FRP Technology",
-        "description": "Long-lasting, corrosion-resistant structure with fiberglass reinforced polyester."
+        "title": "FRP Body",
+        "description": "The fibreglass reinforced polyester body does not rust and needs no paint."
       },
       "advantage6": {
         "title": "Energy Efficiency",
@@ -314,37 +314,37 @@
       "title": "Frequently Asked Questions",
       "faq1": {
         "question": "How is Legionella risk managed?",
-        "answer": "Legionella risk is minimized in cooling towers through biocide dosing, regular maintenance and water analysis. Ensotek provides maintenance programs compliant with TSE and REHVA standards."
+        "answer": "Water treatment, regular cleaning, drift eliminator checks and laboratory analysis are carried out together and the results are recorded."
       },
       "faq2": {
         "question": "Which tower type is right for my project?",
-        "answer": "We offer free technical consultancy based on capacity, available space, water quality and budget requirements. Our expert team determines the most suitable solution."
+        "answer": "An open circuit tower suits systems where the water may touch the air. A closed circuit tower is used when the water must stay clean."
       },
       "faq3": {
         "question": "What are the advantages of FRP body?",
-        "answer": "Fiberglass reinforced polyester (FRP) is corrosion-resistant, lightweight and long-lasting. It offers a longer service life compared to metal bodies."
+        "answer": "Fibreglass reinforced polyester (FRP) does not rust, needs no paint and is lighter than steel."
       },
       "faq4": {
         "question": "How is capacity calculated?",
-        "answer": "Cooling capacity is determined by thermodynamic calculation based on process load, inlet/outlet temperatures and approach values. Contact our team for a free calculation."
+        "answer": "Flow (m³/h) × 1,000 × temperature difference (°C) gives the heat load in kcal/h. The local wet-bulb temperature is also needed to choose a model."
       },
       "faq5": {
         "question": "How often should maintenance be performed?",
-        "answer": "Seasonal maintenance and 1-2 full maintenance per year is recommended. Continuous monitoring systems can be installed for critical facilities."
+        "answer": "Turkish Legionella rules require service every three months and mechanical cleaning at least twice a year in the facilities they cover. Elsewhere the interval depends on water quality."
       }
     }
   },
   "products": {
     "label": "Product Catalog",
-    "title": "Cooling Tower Systems",
-    "subtitle": "Explore all our industrial cooling tower models.",
+    "title": "Water Cooling Towers",
+    "subtitle": "Compare open and closed circuit cooling tower series. Each series page lists its technical data.",
     "details": "Details",
     "empty": "No products added yet.",
     "backToList": "All Products",
     "detailLabel": "Product Detail",
     "sparePartsLabel": "Spare Parts",
-    "sparePartsTitle": "Spare Parts Catalog",
-    "sparePartsSubtitle": "Original spare parts for cooling tower systems."
+    "sparePartsTitle": "Cooling Tower Spare Parts",
+    "sparePartsSubtitle": "Fans, fill, nozzles, drift eliminators and other tower parts."
   },
   "gallery": {
     "label": "Gallery",
@@ -420,28 +420,28 @@
   },
   "seo": {
     "home": {
-      "title": "Ensotek — Industrial Cooling Tower Systems",
-      "description": "Counterflow, crossflow and closed-circuit cooling tower systems. ISO 9001 certified, {{experience_years}}+ years experience, 40+ countries."
+      "title": "Cooling Tower Manufacturer in Türkiye | Ensotek",
+      "description": "Ensotek manufactures open and closed circuit FRP cooling towers at its factory in Ankara. Models, capacity calculator, spare parts and quotes."
     },
     "products": {
-      "title": "Cooling Tower Products — Ensotek",
-      "description": "Ensotek cooling tower product catalog. Counterflow, crossflow and closed-circuit models."
+      "title": "Cooling Tower Models and Spare Parts",
+      "description": "Open circuit CTP, DCTP and TCTP and closed circuit CC CTP cooling towers with technical data, plus fans, fill, nozzles and other spare parts."
     },
     "gallery": {
-      "title": "Project Gallery — Ensotek",
-      "description": "Ensotek completed projects and installation galleries."
+      "title": "Cooling Tower Photos",
+      "description": "Installation photos of Ensotek open and closed circuit cooling towers, tower models and spare parts."
     },
     "references": {
-      "title": "References — Ensotek",
-      "description": "Ensotek customer references and completed projects."
+      "title": "Cooling Tower References",
+      "description": "Companies and institutions that use Ensotek cooling towers in energy, food, metal, automotive and other sectors."
     },
     "blog": {
-      "title": "Knowledge Base — Ensotek",
-      "description": "Cooling tower selection, Legionella prevention, CTP/FRP body and industrial maintenance guides."
+      "title": "Cooling Tower Guides",
+      "description": "Guides to cooling tower selection, FRP bodies, Legionella prevention, working principles and design wet-bulb temperatures in Türkiye."
     },
     "contact": {
       "title": "Contact — Ensotek",
-      "description": "Contact Ensotek for your cooling tower projects."
+      "description": "Phone, e-mail and addresses of the Ensotek head office in Istanbul and factory in Ankara, with a contact form."
     },
     "offer": {
       "title": "Get a Quote — Ensotek",

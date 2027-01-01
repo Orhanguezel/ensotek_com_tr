@@ -9,7 +9,6 @@ import { SectionHeader } from '@/components/patterns/SectionHeader';
 import { Reveal } from '@/components/motion/Reveal';
 import { ArrowRight } from 'lucide-react';
 import type { BlogPost } from '@/lib/api';
-import { FALLBACK_BLOG_POSTS } from '@/data/blog-posts';
 import { pageTitle } from '@/lib/public-seo';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -26,20 +25,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 async function fetchBlogPosts(locale: string): Promise<BlogPost[]> {
-  try {
-    const res = await fetch(
-      `${API_BASE_URL}/custom-pages?module_key=blog&is_published=1&limit=24&locale=${locale}`,
-      { cache: 'no-store' },
-    );
-    if (!res.ok) return locale === 'tr' ? FALLBACK_BLOG_POSTS : [];
-    const data = await res.json();
-    const raw = Array.isArray(data) ? data : (data as { items?: BlogPost[] })?.items ?? [];
-    // Backend, cevirisi olmayan yaziyi TR icerigiyle doner; listede yalnizca istenen dilde yazilmis kayitlar gosterilir.
-    const items = raw.filter((post) => !post.locale || post.locale === locale);
-    return items.length > 0 ? items : locale === 'tr' ? FALLBACK_BLOG_POSTS : [];
-  } catch {
-    return locale === 'tr' ? FALLBACK_BLOG_POSTS : [];
-  }
+  const res = await fetch(
+    `${API_BASE_URL}/custom-pages?module_key=blog&is_published=1&limit=100&locale=${locale}`,
+    { cache: 'no-store' },
+  );
+  if (!res.ok) throw new Error(`Blog API: ${res.status}`);
+  const data = await res.json();
+  const raw = Array.isArray(data) ? data : (data as { items?: BlogPost[] })?.items ?? [];
+  // Backend, cevirisi olmayan yaziyi TR icerigiyle doner; listede yalnizca istenen dilde yazilmis kayitlar gosterilir.
+  return raw.filter((post) => !post.locale || post.locale === locale);
 }
 
 export default async function BlogPage({ params }: { params: Promise<{ locale: string }> }) {

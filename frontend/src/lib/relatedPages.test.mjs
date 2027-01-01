@@ -8,8 +8,10 @@ for (const locale of ['tr', 'en']) {
     expect(paths('calculator')).toContain('/blog/[slug]');
     expect(paths('references')).toContain('/gallery/[slug]');
     expect(paths('contact')).toContain('/references');
+    expect(paths('tower')).toContain('/hesap-makinesi');
+    expect(paths('guide')).toContain('/products');
     expect(paths('gallery')).toContain('/references');
-    for (const key of ['guide', 'calculator', 'references', 'gallery', 'contact', 'products', 'data']) {
+    for (const key of ['guide', 'calculator', 'references', 'gallery', 'contact', 'products', 'data', 'tower', 'part']) {
       const links = relatedPages(key, locale);
       for (const link of links) {
         expect(link.label.length).toBeGreaterThan(5);

@@ -9,11 +9,12 @@ const copy = {
   calculator: ['Hesaplanan ısı yükü ön seçim içindir. Model seçerken tasarım yaş termometre sıcaklığı ve saha koşullarını da değerlendirin.', 'Use the estimated heat load for initial sizing. Check the design wet-bulb temperature and site conditions before choosing a model.'],
   guide: ['Debi ve su sıcaklıklarını biliyorsanız tesisinizin yaklaşık ısı yükünü hesaplayabilirsiniz.', 'Use your water flow rate and temperatures to estimate the heat load for your installation.'],
   data: ['Topladığınız değerlerle ısı yükünü hesaplayın ve sonucu teknik değerlendirme için paylaşın.', 'Estimate the heat load with the values you collected and share the result for technical review.'],
+  tower: ['Model seçmeden önce su debisini, giriş ve çıkış sıcaklıklarını ve tesisin bulunduğu ildeki yaş termometre değerini belirleyin.', 'Before choosing a model, settle the water flow rate, inlet and outlet temperatures and the design wet-bulb temperature of your site.'],
+  part: ['Parçanın doğru seçilmesi için kulenin modelini, mevcut parçanın ölçüsünü ve su sıcaklığını bildirin.', 'To match the right part, tell us the tower model, the dimensions of the existing part and the water temperature.'],
   products: ['Model seçimi için kapasite ihtiyacını ve yerleşim alanını birlikte değerlendirin.', 'Consider both the required capacity and available installation space when comparing models.'],
 };
 
 export function RelatedPages({ topic, locale }: { topic: Topic; locale: string }) {
-  if (process.env.NEXT_PUBLIC_RELATED_PAGES_ENABLED !== 'true') return null;
   return (
     <nav aria-label={locale === 'en' ? 'Related pages' : 'İlgili sayfalar'} className="mx-auto max-w-7xl px-6 pb-16 lg:px-8">
       <p className="max-w-3xl border-t border-(--color-border) pt-6 leading-relaxed text-(--color-text-secondary)">{copy[topic][locale === 'en' ? 1 : 0]}</p>

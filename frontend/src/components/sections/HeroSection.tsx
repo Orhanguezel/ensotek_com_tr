@@ -56,7 +56,7 @@ export function HeroSection({ heroStats, showcase }: Props) {
             <Link href="/products" locale={locale} className="btn-fill">
               {t('cta1')} <ArrowRight size={16} />
             </Link>
-            <Link href="/contact" locale={locale} className="btn-ghost">
+            <Link href="/offer" locale={locale} className="btn-ghost">
               {t('cta2')}
             </Link>
           </div>

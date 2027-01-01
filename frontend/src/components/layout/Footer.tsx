@@ -8,6 +8,14 @@ import type { ContactInfo } from '@/lib/api';
 
 import type { SocialLink } from '@/lib/social-links';
 
+/** Kule serileri her sayfadan kendi adresine bağlanır. */
+const FOOTER_PRODUCTS = [
+  { key: 'singleCell', tr: 'acik-devre-sogutma-kuleleri-tek-hucre-ctp-serisi', en: 'open-circuit-cooling-towers-ctp-series' },
+  { key: 'doubleCell', tr: 'acik-tip-su-sogutma-kuleleri-iki-hucreli-dctp-serisi', en: 'open-circuit-cooling-towers-double-cell-dctp-series' },
+  { key: 'tripleCell', tr: 'uc-hucrelli-acik-tip-su-soğutma-kuleleri-tctp-serisi', en: 'high-performance-open-circuit-cooling-towers-tctp-series' },
+  { key: 'closedCircuit', tr: 'kapali-tip-su-sogutma-kuleleri-cc-ctp-cc-dctp', en: 'closed-circuit-cooling-towers-cc-ctp-cc-dctp' },
+] as const;
+
 interface Props {
   contactInfo?: ContactInfo;
   socialLinks?: SocialLink[];
@@ -43,9 +51,9 @@ export function Footer({ contactInfo, socialLinks = [] }: Props) {
           <div>
             <h3 className="text-xs tracking-[3px] uppercase text-(--color-text-primary) mb-4 font-[family-name:var(--font-display)]">{t('products')}</h3>
             <ul className="space-y-2">
-              {['counterflow', 'crossflow', 'closedCircuit', 'industrialFan'].map((item) => (
+              {FOOTER_PRODUCTS.map(({ key: item, tr, en }) => (
                 <li key={item}>
-                  <Link href="/products" locale={locale} className="text-sm text-(--color-text-muted) hover:text-(--color-accent) transition-colors">
+                  <Link href={{ pathname: '/products/[slug]', params: { slug: locale === 'en' ? en : tr } }} locale={locale} className="text-sm text-(--color-text-muted) hover:text-(--color-accent) transition-colors">
                     {t(`product.${item}`)}
                   </Link>
                 </li>

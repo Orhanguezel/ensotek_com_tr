@@ -13,20 +13,16 @@ import { CertificateGrid } from '@/components/about/CertificateGrid';
 const ABOUT_MODULE_KEYS = ['about', 'mission', 'vision', 'quality'] as const;
 type AboutModuleKey = (typeof ABOUT_MODULE_KEYS)[number];
 
+/** Kayıt yoksa null; API arızasında hata verir ki geçici kesinti sayfayı 404 yapıp dizinden düşürmesin. */
 async function fetchCustomPage(moduleKey: AboutModuleKey, locale: string): Promise<CustomPage | null> {
-  try {
-    const res = await fetch(
-      `${API_BASE_URL}/custom-pages?module_key=${moduleKey}&locale=${locale}&limit=1`,
-      { cache: 'no-store' },
-    );
-    if (!res.ok) return null;
-    const data = await res.json();
-    const list: CustomPage[] = Array.isArray(data) ? data : (data?.items ?? []);
-    return list[0] ?? null;
-  } catch (err) {
-    console.error(`[about] fetchCustomPage(${moduleKey}) failed:`, err);
-    return null;
-  }
+  const res = await fetch(
+    `${API_BASE_URL}/custom-pages?module_key=${moduleKey}&locale=${locale}&limit=1`,
+    { cache: 'no-store' },
+  );
+  if (!res.ok) throw new Error(`Custom page API ${moduleKey}: ${res.status}`);
+  const data = await res.json();
+  const list: CustomPage[] = Array.isArray(data) ? data : (data?.items ?? []);
+  return list[0] ?? null;
 }
 
 function parseImages(images: CustomPage['images']): string[] {
