@@ -275,3 +275,5 @@ Aşağıdaki dosyalarda `İ` taranıp **yalnız EN bağlamında** `I` ile deği�
 
 - [x] Teknik föylerde gömülü Noto Sans ile Türkçe harfler, ölçü birimleri ve çok sayfalı metin akışı. PDF metin testleri için Poppler (pdftotext) gerekir.
 - [x] Ürün detayında ve föyde teknik özellik alanları aynı dil etiketlerini kullanıyor.
+- [x] İzinli ve kaydedilmiş katalog ve teknik föy istekleri ayrı olaylar olarak sayılır. Otomatik sayfa görüntüleme korunur.
+- [x] TR ve EN içerik bağlantıları hazır. Yayın yapılandırmasında NEXT_PUBLIC_RELATED_PAGES_ENABLED=true ile derlenir. Değer yokken kapalıdır. Son değişiklik ve aktif deneyler kontrol edilip gözlem süresi bittikten sonra yayın onayı gerekir.

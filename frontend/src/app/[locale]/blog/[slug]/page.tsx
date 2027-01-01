@@ -1,3 +1,4 @@
+import { RelatedPages } from '@/components/patterns/RelatedPages';
 import { pageTitle, recordLanguages, redirectToLocalizedSlugOrNotFound } from '@/lib/public-seo';
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
@@ -167,6 +168,8 @@ export default async function BlogDetailPage({
           )}
         </article>
       </div>
+      {['cooling-tower-selection-guide', 'sogutma-kulesi-secim-rehberi'].includes(slug) && <RelatedPages topic="guide" locale={locale} />}
+      {['required-data-for-cooling-tower-selection', 'kule-secimi-icin-gerekli-bilgiler'].includes(slug) && <RelatedPages topic="data" locale={locale} />}
     </div>
   );
 }

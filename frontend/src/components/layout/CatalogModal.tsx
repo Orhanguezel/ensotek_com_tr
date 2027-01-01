@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { BookOpen, Send, X } from 'lucide-react';
+import { savedRequest } from '@/lib/siteAnalytics';
 import { catalogResult } from '@/lib/catalogRequest';
 import type { CatalogResult } from '@/lib/catalogRequest';
 import { API_BASE_URL } from '@/lib/utils';
@@ -111,7 +112,9 @@ export function CatalogModal({ open, onClose, locale }: Props) {
           country_code: locale === 'tr' ? 'TR' : 'US',
         }),
       });
-      const result = res.status === 201 ? catalogResult(res.status, await res.json()) : 'error';
+      const record: unknown = res.status === 201 ? await res.json() : null;
+      const result = catalogResult(res.status, record);
+      if (!form.email.trim().toLowerCase().endsWith('.invalid')) savedRequest('catalog_request', res.status, record);
       setStatus(result);
     } catch {
       setStatus('error');

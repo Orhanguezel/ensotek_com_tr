@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { FileText, Send, X } from 'lucide-react';
 import { datasheetUrl } from '@/lib/datasheetUrl';
+import { savedRequest } from '@/lib/siteAnalytics';
 import { catalogResult } from '@/lib/catalogRequest';
 import type { CatalogResult } from '@/lib/catalogRequest';
 import { API_BASE_URL } from '@/lib/utils';
@@ -77,7 +78,9 @@ export function DatasheetRequestButton({ locale, productTitle, productSlug }: Pr
           message: `Datasheet request: ${productTitle}`,
         }),
       });
-      const result = res.status === 201 ? catalogResult(res.status, await res.json()) : 'error';
+      const record: unknown = res.status === 201 ? await res.json() : null;
+      const result = catalogResult(res.status, record);
+      if (!form.email.trim().toLowerCase().endsWith('.invalid')) savedRequest('datasheet_request', res.status, record);
       setStatus(result);
       if (result === 'error') return;
       window.setTimeout(() => {

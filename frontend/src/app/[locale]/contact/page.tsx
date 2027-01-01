@@ -1,3 +1,4 @@
+import { RelatedPages } from '@/components/patterns/RelatedPages';
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import { hasLocale } from '@/i18n/locales';
@@ -109,6 +110,7 @@ export default async function ContactPage({
   return (
     <div className="pt-24">
       <ContactSection headingLevel="h1" contactInfo={contactInfo} initialMessage={initialMessage} />
+      <RelatedPages topic="contact" locale={locale} />
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { RelatedPages } from '@/components/patterns/RelatedPages';
 import { pageTitle, publicUrl } from '@/lib/public-seo';
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
@@ -39,6 +40,7 @@ export default async function CapacityCalculatorPage({ params }: { params: Promi
   return (
     <div className="pt-24">
       <CapacityCalculator locale={locale} />
+      <RelatedPages topic="calculator" locale={locale} />
     </div>
   );
 }

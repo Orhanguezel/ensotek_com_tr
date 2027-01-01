@@ -1,3 +1,4 @@
+import { RelatedPages } from '@/components/patterns/RelatedPages';
 import { pageTitle, publicUrl, recordLanguages, redirectToLocalizedSlugOrNotFound } from '@/lib/public-seo';
 import type { Metadata } from 'next';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
@@ -90,6 +91,7 @@ export default async function GalleryDetailPage({ params }: { params: Promise<{ 
           )}
         </div>
       </div>
+      <RelatedPages topic="gallery" locale={locale} />
     </div>
   );
 }

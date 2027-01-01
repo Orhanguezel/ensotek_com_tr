@@ -1,3 +1,4 @@
+import { RelatedPages } from '@/components/patterns/RelatedPages';
 import { pageTitle, publicUrl } from '@/lib/public-seo';
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
@@ -128,6 +129,7 @@ export default async function ReferencesPage({ params }: { params: Promise<{ loc
           )}
         </div>
       </div>
+      <RelatedPages topic="references" locale={locale} />
     </div>
   );
 }
