@@ -260,3 +260,9 @@ Aşağıdaki dosyalarda `İ` taranıp **yalnız EN bağlamında** `I` ile deği�
 - `bun run type-check` frontend için başarılı.
 - `bun src/db/seed/index.ts --no-drop --only=013` denendi ancak lokal MySQL `127.0.0.1:3306` kapalı olduğu için `ECONNREFUSED` ile doğrulama yapılamadı.
 - Canlı admin login URL'i `https://www.ensotek.com.tr/admin/auth/login` HTTP 200 dönüyor.
+
+## Katalog ve teknik föy formları · 1 Ocak 2027
+
+- [x] Kimliksiz yanıtı başarı olarak gösterme. Kayıt oluştuğunda doğrulama e-postasının başarısız veya belirsiz olabileceğini ayır. Teknik föyü yalnız kayıt oluştuğunda indir.
+- [x] Yerel birim testi ve ağ erişimi kapalı tarayıcıda iki formu başarılı, başarısız, kayıtsız ve belirsiz yanıtlarla dene.
+- [ ] Yayın onayından sonra telefon ve bilgisayarda teslim akışını doğrula. Gerçek e-posta gönderimi ayrıca onaya bağlıdır.

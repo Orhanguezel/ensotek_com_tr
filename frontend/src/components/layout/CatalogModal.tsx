@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import { BookOpen, Send, X } from 'lucide-react';
+import { catalogResult } from '@/lib/catalogRequest';
+import type { CatalogResult } from '@/lib/catalogRequest';
 import { API_BASE_URL } from '@/lib/utils';
 
 interface Props {
@@ -26,6 +28,8 @@ const copy = {
     loading: 'Gönderiliyor...',
     successTitle: 'Talebiniz alındı',
     success: 'Doğrulama bağlantısı e-posta adresinize gönderildi. E-postanızı doğruladığınızda katalog otomatik gönderilecek.',
+    mailFailed: 'Talebiniz kaydedildi ancak doğrulama e-postası gönderilemedi. Lütfen bizimle iletişime geçin.',
+    unconfirmed: 'Talebiniz kaydedildi. E-posta gönderimi doğrulanamadı.',
     error: 'Talep gönderilemedi. Lütfen tekrar deneyin.',
     close: 'Kapat',
   },
@@ -44,6 +48,8 @@ const copy = {
     loading: 'Sending...',
     successTitle: 'Request received',
     success: 'A verification link has been sent to your email. The catalog will be delivered automatically after verification.',
+    mailFailed: 'Your request was saved, but we could not send the verification email. Please contact us.',
+    unconfirmed: 'Your request was saved. Email delivery could not be confirmed.',
     error: 'The request could not be sent. Please try again.',
     close: 'Close',
   },
@@ -51,7 +57,7 @@ const copy = {
 
 export function CatalogModal({ open, onClose, locale }: Props) {
   const t = copy[locale as 'tr' | 'en'] ?? copy.tr;
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [status, setStatus] = useState<'idle' | 'loading' | CatalogResult>('idle');
   const [form, setForm] = useState({
     customer_name: '',
     company_name: '',
@@ -105,8 +111,8 @@ export function CatalogModal({ open, onClose, locale }: Props) {
           country_code: locale === 'tr' ? 'TR' : 'US',
         }),
       });
-      if (!res.ok) throw new Error('catalog_request_failed');
-      setStatus('success');
+      const result = res.status === 201 ? catalogResult(res.status, await res.json()) : 'error';
+      setStatus(result);
     } catch {
       setStatus('error');
     }
@@ -136,10 +142,10 @@ export function CatalogModal({ open, onClose, locale }: Props) {
         </div>
 
         <div className="p-6">
-          {status === 'success' ? (
+          {status === 'success' || status === 'mailFailed' || status === 'unconfirmed' ? (
             <div className="py-8 text-center">
               <h3 className="mb-3 text-xl font-semibold text-(--white)">{t.successTitle}</h3>
-              <p className="mb-6 text-sm text-(--mist)">{t.success}</p>
+              <p className="mb-6 text-sm text-(--mist)">{t[status]}</p>
               <button type="button" onClick={onClose} className="btn-fill text-xs">
                 {t.close}
               </button>

@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import { FileText, Send, X } from 'lucide-react';
+import { catalogResult } from '@/lib/catalogRequest';
+import type { CatalogResult } from '@/lib/catalogRequest';
 import { API_BASE_URL } from '@/lib/utils';
 
 type Props = {
@@ -14,7 +16,7 @@ const copy = {
   tr: {
     button: 'Teknik Datasheet İndir',
     title: 'Teknik Datasheet',
-    subtitle: 'PDF bağlantısını e-posta ile gönderelim.',
+    subtitle: 'Formu gönderdiğinizde teknik föy indirilecektir.',
     name: 'Ad Soyad',
     company: 'Firma',
     email: 'E-posta',
@@ -22,14 +24,16 @@ const copy = {
     terms: 'KVKK aydınlatma metnini okudum ve datasheet talebim için verilerimin işlenmesini kabul ediyorum.',
     submit: 'PDF Linkini Gönder',
     loading: 'Gönderiliyor...',
-    success: 'Datasheet bağlantısı e-posta adresinize gönderildi. İndirme başlatılıyor.',
+    success: 'Talebiniz kaydedildi. İndirme başlatılıyor.',
+    mailFailed: 'Talebiniz kaydedildi ancak doğrulama e-postası gönderilemedi. İndirme başlatılıyor.',
+    unconfirmed: 'Talebiniz kaydedildi. İndirme başlatılıyor.',
     error: 'Talep gönderilemedi. Lütfen tekrar deneyin.',
     close: 'Kapat',
   },
   en: {
     button: 'Download Technical Datasheet',
     title: 'Technical Datasheet',
-    subtitle: 'We will send the PDF link by email.',
+    subtitle: 'Submit the form to download the technical datasheet.',
     name: 'Full name',
     company: 'Company',
     email: 'Email',
@@ -37,7 +41,9 @@ const copy = {
     terms: 'I accept the processing of my data for this datasheet request.',
     submit: 'Send PDF Link',
     loading: 'Sending...',
-    success: 'The datasheet link was sent to your email. Download is starting.',
+    success: 'Your request was saved. Download is starting.',
+    mailFailed: 'Your request was saved, but we could not send the verification email. Starting download.',
+    unconfirmed: 'Your request was saved. Starting download.',
     error: 'The request could not be sent. Please try again.',
     close: 'Close',
   },
@@ -46,7 +52,7 @@ const copy = {
 export function DatasheetRequestButton({ locale, productTitle, productSlug }: Props) {
   const t = copy[locale as 'tr' | 'en'] ?? copy.tr;
   const [open, setOpen] = useState(false);
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [status, setStatus] = useState<'idle' | 'loading' | CatalogResult>('idle');
   const [form, setForm] = useState({ name: '', company: '', email: '', phone: '', consent: false });
   const datasheetUrl = `/api/datasheets/${encodeURIComponent(productSlug)}?locale=${encodeURIComponent(locale)}`;
 
@@ -70,8 +76,9 @@ export function DatasheetRequestButton({ locale, productTitle, productSlug }: Pr
           message: `Datasheet request: ${productTitle}`,
         }),
       });
-      if (!res.ok) throw new Error('datasheet_request_failed');
-      setStatus('success');
+      const result = res.status === 201 ? catalogResult(res.status, await res.json()) : 'error';
+      setStatus(result);
+      if (result === 'error') return;
       window.setTimeout(() => {
         window.location.href = datasheetUrl;
       }, 700);
@@ -82,7 +89,7 @@ export function DatasheetRequestButton({ locale, productTitle, productSlug }: Pr
 
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className="btn-ghost">
+      <button type="button" onClick={() => { setStatus('idle'); setOpen(true); }} className="btn-ghost">
         <FileText size={16} />
         {t.button}
       </button>
@@ -101,8 +108,8 @@ export function DatasheetRequestButton({ locale, productTitle, productSlug }: Pr
                 <X size={20} />
               </button>
             </div>
-            {status === 'success' ? (
-              <p className="text-sm text-(--mist)">{t.success}</p>
+            {status === 'success' || status === 'mailFailed' || status === 'unconfirmed' ? (
+              <p className="text-sm text-(--mist)">{t[status]}</p>
             ) : (
               <form onSubmit={submit} className="grid gap-4">
                 <input required className="contact-input-et" placeholder={`${t.name} *`} value={form.name} onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))} />
