@@ -67,7 +67,7 @@ VALUES
   ),
   'quality', JSON_OBJECT(
     'title', 'Kalite Belgelerimiz | Ensotek',
-    'description', 'ISO 9001:2015, ISO 14001, ISO 45001, CE, EAC sertifikalı kalite yönetim sistemi.',
+    'description', 'ISO 9001:2015, CE, EAC sertifikalı kalite yönetim sistemi.',
     'og_image', 'https://www.ensotek.de/uploads/zertifika/iso-9001.jpg',
     'no_index', false
   ),
@@ -174,7 +174,7 @@ VALUES
   ),
   'quality', JSON_OBJECT(
     'title', 'Quality Certificates | Ensotek',
-    'description', 'ISO 9001:2015, ISO 14001, ISO 45001, CE, EAC certified quality management system.',
+    'description', 'ISO 9001:2015, CE, EAC certified quality management system.',
     'og_image', '',
     'no_index', false
   ),
@@ -247,7 +247,7 @@ VALUES
   '- [Türkiye Yaz Tasarım Sıcaklıkları](https://www.ensotek.com.tr/tr/blog/yaz-kuru-yas-termometre-tasarim-degerleri)\n\n',
   '## Company\n',
   '- [Hakkımızda](https://www.ensotek.com.tr/tr/kurumsal): Company overview and history.\n',
-  '- [Kalite Belgeleri](https://www.ensotek.com.tr/tr/kurumsal): ISO 9001, ISO 14001, ISO 45001, CE, EAC.\n',
+  '- [Kalite Belgeleri](https://www.ensotek.com.tr/tr/kurumsal): ISO 9001, CE, EAC.\n',
   '- [Referanslar](https://www.ensotek.com.tr/tr/referanslar): 28 enterprise customers across energy, petrochemicals, cement, food, steel, automotive, retail and corporate sectors.\n\n',
   '## Contact\n',
   '- Telefon / WhatsApp: +90 531 880 31 51, +90 531 880 32 15\n',

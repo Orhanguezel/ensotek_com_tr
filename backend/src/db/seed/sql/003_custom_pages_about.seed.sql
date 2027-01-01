@@ -37,8 +37,6 @@ SET @IMG_QUALITY_MAIN := @IMG_MISSION_MAIN;
 
 -- Sertifika görselleri
 SET @IMG_CERT_1 := 'https://www.ensotek.de/uploads/zertifika/iso-9001.jpg';
-SET @IMG_CERT_2 := 'https://www.ensotek.de/uploads/zertifika/14001_1.jpg';
-SET @IMG_CERT_3 := 'https://www.ensotek.de/uploads/zertifika/45001_1.jpg';
 SET @IMG_CERT_4 := 'https://www.ensotek.de/uploads/zertifika/ce-belgesi-ce-declaration.jpg';
 SET @IMG_CERT_5 := 'https://www.ensotek.de/uploads/zertifika/eac-ensotek.jpg';
 SET @IMG_CERT_6 := 'https://www.ensotek.de/uploads/zertifika/iso-10002.jpg';
@@ -289,7 +287,7 @@ INSERT INTO `custom_pages`
 VALUES
   (@PAGE_QUALITY, 'quality', 1, 0, 40, 40,
    @IMG_QUALITY_MAIN, NULL, @IMG_QUALITY_MAIN, NULL,
-   CAST(JSON_ARRAY(@IMG_QUALITY_MAIN, @IMG_CERT_1, @IMG_CERT_2, @IMG_CERT_3, @IMG_CERT_4, @IMG_CERT_5, @IMG_CERT_6) AS CHAR),
+   CAST(JSON_ARRAY(@IMG_QUALITY_MAIN, @IMG_CERT_1, @IMG_CERT_4, @IMG_CERT_5, @IMG_CERT_6) AS CHAR),
    CAST(JSON_ARRAY() AS CHAR),
    NULL, NULL, NOW(3), NOW(3))
 ON DUPLICATE KEY UPDATE
@@ -312,18 +310,16 @@ VALUES
    'Aşağıdaki sertifikalar, müşterilerimize sunduğumuz ürün ve hizmetlerin uluslararası kabul gören kalite seviyesinde olduğunu gösterir.</p>',
    '<ul>',
    '<li><strong>ISO 9001:2015</strong> – Kalite Yönetim Sistemi</li>',
-   '<li><strong>ISO 14001</strong> – Çevre Yönetim Sistemi</li>',
-   '<li><strong>ISO 45001</strong> – İş Sağlığı ve Güvenliği</li>',
    '<li><strong>ISO 10002</strong> – Müşteri Memnuniyeti Yönetim Sistemi</li>',
    '<li><strong>CE</strong> – Avrupa Uygunluk Beyanı</li>',
    '<li><strong>EAC</strong> – Avrasya Uygunluk Belgesi</li>',
    '</ul>'
  )),
- 'Ensotek kalite belgeleri: ISO 9001, ISO 14001, ISO 45001, CE, EAC ve daha fazlası.',
+ 'Ensotek kalite belgeleri: ISO 9001, CE, EAC ve daha fazlası.',
  'Ensotek kalite belgeleri – sertifikalar',
  'Kalite Belgelerimiz | Ensotek',
- 'Ensotek kalite belgeleri ve standartları: ISO 9001, ISO 14001, ISO 45001, CE, EAC. Sertifikaları detaylı olarak inceleyin.',
- 'ensotek,kalite,sertifika,iso 9001,iso 14001,iso 45001,ce,eac',
+ 'Ensotek kalite belgeleri ve standartları: ISO 9001, CE, EAC. Sertifikaları detaylı olarak inceleyin.',
+ 'ensotek,kalite,sertifika,iso 9001,ce,eac',
  NOW(3), NOW(3)),
 (UUID(), @PAGE_QUALITY, 'en',
  'Quality Certificates & Standards',
@@ -333,18 +329,16 @@ VALUES
    'The certificates below confirm that our products and services meet internationally accepted quality levels.</p>',
    '<ul>',
    '<li><strong>ISO 9001:2015</strong> – Quality Management System</li>',
-   '<li><strong>ISO 14001</strong> – Environmental Management System</li>',
-   '<li><strong>ISO 45001</strong> – Occupational Health & Safety</li>',
    '<li><strong>ISO 10002</strong> – Customer Satisfaction Management</li>',
    '<li><strong>CE</strong> – European Conformity</li>',
    '<li><strong>EAC</strong> – Eurasian Conformity</li>',
    '</ul>'
  )),
- 'Ensotek quality certificates: ISO 9001, ISO 14001, ISO 45001, CE, EAC and more.',
+ 'Ensotek quality certificates: ISO 9001, CE, EAC and more.',
  'Ensotek quality certificates',
  'Quality Certificates | Ensotek',
- 'Ensotek quality certificates and standards: ISO 9001, ISO 14001, ISO 45001, CE, EAC.',
- 'ensotek,quality,certificate,iso 9001,iso 14001,ce,eac',
+ 'Ensotek quality certificates and standards: ISO 9001, CE, EAC.',
+ 'ensotek,quality,certificate,iso 9001,ce,eac',
  NOW(3), NOW(3)),
 (UUID(), @PAGE_QUALITY, 'de',
  'Qualitätszertifikate & Standards',
@@ -353,18 +347,16 @@ VALUES
    '<p>Ensoteks Produktions- und Serviceprozesse sind nach nationalen und internationalen Qualitätsstandards zertifiziert.</p>',
    '<ul>',
    '<li><strong>ISO 9001:2015</strong> – Qualitätsmanagementsystem</li>',
-   '<li><strong>ISO 14001</strong> – Umweltmanagementsystem</li>',
-   '<li><strong>ISO 45001</strong> – Arbeitsschutz</li>',
    '<li><strong>ISO 10002</strong> – Kundenzufriedenheits-Management</li>',
    '<li><strong>CE</strong> – Europäische Konformität</li>',
    '<li><strong>EAC</strong> – Eurasische Konformität</li>',
    '</ul>'
  )),
- 'Ensotek Qualitätszertifikate: ISO 9001, ISO 14001, ISO 45001, CE, EAC.',
+ 'Ensotek Qualitätszertifikate: ISO 9001, CE, EAC.',
  'Ensotek Qualitätszertifikate',
  'Qualitätszertifikate | Ensotek',
- 'Ensotek Qualitätszertifikate und Standards: ISO 9001, ISO 14001, ISO 45001, CE, EAC.',
- 'ensotek,qualität,zertifikat,iso 9001,iso 14001,ce,eac',
+ 'Ensotek Qualitätszertifikate und Standards: ISO 9001, CE, EAC.',
+ 'ensotek,qualität,zertifikat,iso 9001,ce,eac',
  NOW(3), NOW(3))
 ON DUPLICATE KEY UPDATE
   `title`            = VALUES(`title`),
