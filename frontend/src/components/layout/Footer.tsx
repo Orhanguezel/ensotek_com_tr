@@ -31,7 +31,7 @@ export function Footer({ contactInfo, socialLinks = [] }: Props) {
           <div>
             <div className="mb-4">
               <Link href="/" locale={locale} className="flex w-[180px] items-center">
-                <SiteLogo sizes="180px" />
+                <SiteLogo />
               </Link>
             </div>
             <p className="text-sm text-(--color-text-secondary) leading-relaxed max-w-xs">

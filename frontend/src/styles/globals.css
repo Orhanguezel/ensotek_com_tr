@@ -94,9 +94,9 @@ html[data-theme-mode='light'] .header-shell-scrolled {
 }
 
 /* --- LOGO --- */
-.logo-on-light { display: none; }
-html[data-theme-mode='light'] .logo-on-light { display: block; }
-html[data-theme-mode='light'] .logo-on-dark { display: none; }
+/* Use the same transparent artwork in both themes. Keep the drop cyan on dark surfaces. */
+.site-logo { filter: invert(1) hue-rotate(180deg) brightness(2) saturate(.6); }
+html[data-theme-mode='light'] .site-logo { filter: none; }
 
 /* --- TRANSITION GUARD --- */
 .disable-transitions,

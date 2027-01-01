@@ -65,7 +65,7 @@ export function Header() {
             }}
             className="flex h-full w-[130px] shrink-0 items-center sm:w-[150px]"
           >
-            <SiteLogo sizes="150px" priority />
+            <SiteLogo priority />
           </Link>
 
           {/* Desktop Nav */}
